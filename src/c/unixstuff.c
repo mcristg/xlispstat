@@ -39,7 +39,7 @@
 #endif
 
 /* MS Windows */
-//#ifdef _Windows
+#ifdef _WIN32
 int gettimeofday(struct timeval* t,void* timezone)
 {       struct _timeb timebuffer;
         _ftime( &timebuffer );
@@ -56,7 +56,7 @@ clock_t times (struct tms *__buffer) {
 	__buffer->tms_cutime = 0;
 	return __buffer->tms_utime;
 }
-//#endif
+#endif
 
 /* static variables to protect gc from interrupt */
 static int in_gc = 0, gc_interrupt = FALSE;
