@@ -2925,7 +2925,7 @@ static VOID check_finalize(V)
 
 static VOID do_finalize(V)
 {
-  CONTEXT cntxt;
+  xlsCONTEXT cntxt;
   LVAL next;
 
   xlsave1(next);

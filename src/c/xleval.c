@@ -584,7 +584,7 @@ LOCAL LVAL evfun P3C(LVAL, fun, int, argc, FRAMEP, argv)
 {
     LVAL oldenv,oldfenv,cptr,val;
     LVAL olddenv=xldenv;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
 
     /* protect some pointers */
     xlstkcheck(3);
@@ -1173,7 +1173,7 @@ LVAL evmethod(obj,msgcls,message)
     LVAL oldenv,oldfenv,cptr,name,val;
     LVAL olddenv=xldenv;
     LVAL tracing = NIL;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
 
     /* protect some pointers */
     xlstkcheck(3);

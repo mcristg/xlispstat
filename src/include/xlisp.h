@@ -1319,7 +1319,7 @@ efficient if the optimizer does a decent job. */
    or s_unbound, for example). */
 #define tagentry_p(x) (fixp(car(x)))
 #define tagentry_value(x) (cdr(x))
-#define tagentry_context(x) ((CONTEXT *) getfixnum(car(x)))
+#define tagentry_context(x) ((xlsCONTEXT *) getfixnum(car(x)))
 #define xlbindtag(c,t,e) xlpbind(cvfixnum((FIXTYPE) (c)),(t),e);
 #endif
 
@@ -1493,7 +1493,7 @@ typedef struct context {
 #ifdef BYTECODE
     struct continuation *c_xlcstop;     /* old value of xlcstop */
 #endif /* BYTECODE */
-} CONTEXT;
+} xlsCONTEXT;
 
 /* OS system interface, *stuff file */
 extern VOID oscheck _((void));  /* check for control character during exec */
@@ -1597,9 +1597,9 @@ extern VOID xlputstr _((LVAL fptr, char* str));
 extern int read_exponent _((char *s));
 
 /* for xljump */
-extern VOID xljump _((CONTEXT *target, int mask, LVAL val));
-extern VOID xlbegin _((CONTEXT *cptr, int flags, LVAL expr));
-extern VOID xlend _((CONTEXT *cptr));
+extern VOID xljump _((xlsCONTEXT *target, int mask, LVAL val));
+extern VOID xlbegin _((xlsCONTEXT *cptr, int flags, LVAL expr));
+extern VOID xlend _((xlsCONTEXT *cptr));
 extern VOID xlgo _((LVAL label));
 extern VOID xlreturn _((LVAL name, LVAL val));
 extern VOID xlthrow _((LVAL tag, LVAL val));

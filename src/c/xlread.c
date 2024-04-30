@@ -54,7 +54,7 @@ int xlload P3C(char *, fname, int, vflag, int, pflag)
 {
     char fullname[STRMAX+1];
     LVAL fptr,expr;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     FILEP fp;
     int sts, mask;
     LVAL oldrtable = getvalue(s_rtable);

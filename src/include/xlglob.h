@@ -194,8 +194,8 @@ XLGLOBAL LVAL *vsbase;
 #endif /* BYTECODE */
 
 /* exception handling variables */
-XLGLOBAL CONTEXT *xlcontext;	/* current exception handler */
-XLGLOBAL CONTEXT *xltarget;	/* target context (for xljump) */
+XLGLOBAL xlsCONTEXT *xlcontext;	/* current exception handler */
+XLGLOBAL xlsCONTEXT *xltarget;	/* target context (for xljump) */
 XLGLOBAL LVAL xlvalue;		/* exception value (for xljump) */
 XLGLOBAL int xlmask;		/* exception type (for xljump) */
 #ifdef MULVALS

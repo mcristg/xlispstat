@@ -113,7 +113,7 @@ VOID xlerrprint P4C(char *, hdr, char *, cmsg, char *, emsg, LVAL, arg)
 LOCAL VOID breakloop P5C(char *, hdr, char *, cmsg, char *, emsg, LVAL, arg, int, cflag)
 {
     LVAL expr,val;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int type;
 
     /* print the error message */

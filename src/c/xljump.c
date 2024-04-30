@@ -9,7 +9,7 @@
 LOCAL VOID findandjump P2H(int, char *);
 
 /* xlbegin - beginning of an execution context */
-VOID xlbegin P3C(CONTEXT *, cptr, int, flags, LVAL, expr)
+VOID xlbegin P3C(xlsCONTEXT *, cptr, int, flags, LVAL, expr)
 {
     cptr->c_flags = flags;
     cptr->c_expr = expr;
@@ -29,7 +29,7 @@ VOID xlbegin P3C(CONTEXT *, cptr, int, flags, LVAL, expr)
 }
 
 /* xlend - end of an execution context */
-VOID xlend P1C(CONTEXT *, cptr)
+VOID xlend P1C(xlsCONTEXT *, cptr)
 {
     xlcontext = cptr->c_xlcontext;
 }
@@ -42,7 +42,7 @@ VOID xlend P1C(CONTEXT *, cptr)
 VOID xlgo P1C(LVAL, label)
 {
 #ifdef LEXBIND
-  CONTEXT *cptr, *ctarg;
+  xlsCONTEXT *cptr, *ctarg;
   FRAMEP argv;
   LVAL env,frame,tags;
   int argc;
@@ -72,7 +72,7 @@ VOID xlgo P1C(LVAL, label)
     }
   xlerror("no target for GO", label);
 #else
-  CONTEXT *cptr;
+  xlsCONTEXT *cptr;
   FRAMEP argv;
   int argc;
 
@@ -94,7 +94,7 @@ VOID xlgo P1C(LVAL, label)
 VOID xlreturn P2C(LVAL, name, LVAL, val)
 {
 #ifdef LEXBIND
-  CONTEXT *cptr, *ctarg;
+  xlsCONTEXT *cptr, *ctarg;
   LVAL env, frame;
 
   /* find the lexical context */
@@ -113,7 +113,7 @@ VOID xlreturn P2C(LVAL, name, LVAL, val)
       xljump(cptr,CF_RETURN,val);
   xlerror("no target for RETURN", name);
 #else
-  CONTEXT *cptr;
+  xlsCONTEXT *cptr;
 
   /* find a block context */
   for (cptr = xlcontext; cptr != NULL; cptr = cptr->c_xlcontext)
@@ -126,7 +126,7 @@ VOID xlreturn P2C(LVAL, name, LVAL, val)
 /* xlthrow - throw to a catch */
 VOID xlthrow P2C(LVAL, tag, LVAL, val)
 {
-    CONTEXT *cptr;
+    xlsCONTEXT *cptr;
 
     /* find a catch context */
     for (cptr = xlcontext; cptr != NULL; cptr = cptr->c_xlcontext)
@@ -138,7 +138,7 @@ VOID xlthrow P2C(LVAL, tag, LVAL, val)
 /* xlsignal - signal an error */
 VOID xlsignal P2C(char *, emsg, LVAL, arg)
 {
-    CONTEXT *cptr;
+    xlsCONTEXT *cptr;
 
     /* find an error catcher */
     for (cptr = xlcontext; cptr != NULL; cptr = cptr->c_xlcontext)
@@ -178,7 +178,7 @@ VOID xlcontinue(V)
 }
 
 /* xljump - jump to a saved execution context */
-VOID xljump P3C(CONTEXT *, target, int, mask, LVAL, val)
+VOID xljump P3C(xlsCONTEXT *, target, int, mask, LVAL, val)
 {
     /* unwind the execution stack */
     for (; xlcontext != target; xlcontext = xlcontext->c_xlcontext)
@@ -211,7 +211,7 @@ VOID xljump P3C(CONTEXT *, target, int, mask, LVAL, val)
 /* findandjump - find a target context frame and jump to it */
 LOCAL VOID findandjump P2C(int, mask, char *, error)
 {
-    CONTEXT *cptr;
+    xlsCONTEXT *cptr;
 
     /* find a block context */
     for (cptr = xlcontext; cptr != NULL; cptr = cptr->c_xlcontext)

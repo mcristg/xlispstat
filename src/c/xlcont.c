@@ -969,7 +969,7 @@ LVAL xmacrolet(V)
 LOCAL LVAL prog P1C(int, pflag)
 {
     LVAL newenv,val;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     LVAL olddenv=xldenv;
 
     /* protect some pointers */
@@ -1210,7 +1210,7 @@ LVAL xloop(V)
 {
     FRAMEP argv;
     LVAL arg,val;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int argc;
 
     /* protect some pointers */
@@ -1260,7 +1260,7 @@ LOCAL LVAL doloop P1C(int, pflag)
     FRAMEP argv;
     LVAL newenv,blist,clist,test,val;
     LVAL olddenv=xldenv;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int argc, sts;
     struct { LVAL blist, clist, test; } state;
 
@@ -1360,7 +1360,7 @@ LVAL xdolist(V)
     FRAMEP argv;
     LVAL list,clist,sym,val;
     LVAL olddenv=xldenv;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int argc;
 
     /* protect some pointers */
@@ -1435,7 +1435,7 @@ LVAL xdotimes(V)
     FRAMEP argv;
     LVAL clist,sym,cnt,val;
     LVAL olddenv=xldenv;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int argc;
     FIXTYPE n,i; /* TAA MOD (fix) */
 
@@ -1507,7 +1507,7 @@ LVAL xdotimes(V)
 LVAL xblock(V)
 {
     LVAL name,val;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int sts;
     struct { LVAL name; } state;
 
@@ -1559,7 +1559,7 @@ LVAL xtagbody(V)
 /* xcatch - special form 'catch' */
 LVAL xcatch(V)
 {
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     LVAL tag,val;
 
     /* protect some pointers */
@@ -1611,14 +1611,14 @@ LVAL xthrow(V)
 /* xunwindprotect - special form 'unwind-protect' */
 LVAL xunwindprotect(V)
 {
-    CONTEXT cntxt,*target=NULL;
+    xlsCONTEXT cntxt,*target=NULL;
     int mask=0,sts;
     LVAL val;
 #ifdef MULVALS
     LVAL *oldsp;
     int i, n;
 #endif /* MULVALS */
-    struct { int mask; CONTEXT *target; } state;
+    struct { int mask; xlsCONTEXT *target; } state;
 
     /* protect some pointers */
     xlsave1(val);
@@ -1675,7 +1675,7 @@ LVAL xunwindprotect(V)
 LVAL xerrset(V)
 {
     LVAL expr=NIL,flag,val;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int sts;
     struct { LVAL expr; } state;
 
@@ -1863,7 +1863,7 @@ LOCAL VOID doupdates P2C(LVAL, list, int, pflag)
 LOCAL VOID tagbody(V)
 {
     LVAL arg;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int i;
 #ifdef LEXBIND
     LVAL tags;

@@ -41,7 +41,7 @@ int main(argc,argv)
 #endif /* MACINTOSH */
 {
     char *transcript;
-    CONTEXT cntxt;
+    xlsCONTEXT cntxt;
     int verbose,i, sts;
     struct { char *transcript; int verbose, i; } state;
 #ifdef AMIGA
@@ -348,7 +348,7 @@ VOID xlfatal P1C(char *, msg)
 /* do-exits - run user exit functions */
 VOID do_exits(V)
 {
-  CONTEXT cntxt;
+  xlsCONTEXT cntxt;
 
   xlbegin(&cntxt,CF_TOPLEVEL|CF_CLEANUP|CF_BRKLEVEL,s_true);
   XL_SETJMP(cntxt.c_jmpbuf);
@@ -371,7 +371,7 @@ VOID do_exits(V)
 VOID wrapup(V)
 {
   /* $putpatch.c$: "MODULE_XLISP_C_WRAPUP" */
-  CONTEXT cntxt;
+  xlsCONTEXT cntxt;
 
   do_exits();
   if (XL_SETJMP(cntxt.c_jmpbuf) == 0) {

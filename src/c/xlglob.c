@@ -183,8 +183,8 @@ LVAL *xlargv = NULL;		/* current argument vector */
 int xlargc = 0;			/* current argument count */
 
 /* exception handling variables */
-CONTEXT *xlcontext = NULL;	/* current exception handler */
-CONTEXT *xltarget = NULL;	/* target context (for xljump) */
+xlsCONTEXT *xlcontext = NULL;	/* current exception handler */
+xlsCONTEXT *xltarget = NULL;	/* target context (for xljump) */
 LVAL xlvalue=NULL;		/* exception value (for xljump) */
 int xlmask=0;			/* exception type (for xljump) */
 #ifdef MULVALS

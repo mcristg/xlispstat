@@ -1801,7 +1801,7 @@ LOCAL VOID bcloop P1C(int, entry)
       {
 	int ni, li, ci, ti, sts;
 	LVAL tag;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 	CONTINUATIONP old_cstop = xlcstop;
 	struct { int li; bytecode *cpc; } state;
 
@@ -1839,7 +1839,7 @@ LOCAL VOID bcloop P1C(int, entry)
       {
 	int li, ci, ti, ri, sts;
 	LVAL tag;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 	CONTINUATIONP old_cstop = xlcstop;
 	struct { int li, ci, ti; bytecode *cpc; } state;
 
@@ -1891,9 +1891,9 @@ LOCAL VOID bcloop P1C(int, entry)
       {
 	int l1i, l2i, pi, ui, sts;
 	CONTINUATIONP old_cstop = xlcstop;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 	struct {
-	  CONTEXT *target;
+	  xlsCONTEXT *target;
 	  int mask, l1i, l2i, ui;
 	  LVAL val;
 	  bytecode *cpc;
@@ -2040,7 +2040,7 @@ LOCAL VOID bcloop P1C(int, entry)
       {
 	int ti, li, ci, sts;
 	LVAL tag;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 	CONTINUATIONP old_cstop = xlcstop;
 	struct { int li; bytecode *cpc; } state;
 
@@ -2112,7 +2112,7 @@ LOCAL VOID bcloop P1C(int, entry)
       {
 	int li, ci, fi, sts;
 	LVAL flag, val;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 	CONTINUATIONP old_cstop = xlcstop;
 	struct { int li; bytecode *cpc; } state;
 
@@ -2374,7 +2374,7 @@ LOCAL VOID bcloop P1C(int, entry)
 	LVAL * volatile oldbase = vsbase;
 	LVAL tag;
 	int bi;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 
 	get_operand(bi);
 	get_operand(ci);
@@ -2397,7 +2397,7 @@ LOCAL VOID bcloop P1C(int, entry)
 	LVAL * volatile oldbase = vsbase;
 	LVAL tag;
 	int bi;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 
 	get_operand(bi);
 	get_operand(ci);
@@ -2434,7 +2434,7 @@ LOCAL VOID bcloop P1C(int, entry)
 	volatile int ci;
 	LVAL * volatile oldbase = vsbase;
 	int ti, bi;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 
 	get_operand(ti);
 	get_operand(bi);
@@ -2454,7 +2454,7 @@ LOCAL VOID bcloop P1C(int, entry)
 	volatile int ci;
 	LVAL * volatile oldbase = vsbase;
 	int bi, fi;
-	CONTEXT cntxt;
+	xlsCONTEXT cntxt;
 
 	get_operand(bi);
 	get_operand(fi);
@@ -2481,7 +2481,7 @@ LOCAL VOID bcloop P1C(int, entry)
 	volatile int ci, pi;
 	LVAL * volatile oldbase = vsbase;
 	int bi, sts = FALSE, nvals, i, mask;
-	CONTEXT cntxt, *target;
+	xlsCONTEXT cntxt, *target;
 	LVAL val;
 
 	get_operand(bi);
