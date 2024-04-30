@@ -38,6 +38,26 @@
 #endif
 #endif
 
+/* MS Windows */
+//#ifdef _Windows
+int gettimeofday(struct timeval* t,void* timezone)
+{       struct _timeb timebuffer;
+        _ftime( &timebuffer );
+        t->tv_sec=timebuffer.time;
+        t->tv_usec=1000*timebuffer.millitm;
+		return 0;
+}
+
+clock_t times (struct tms *__buffer) {
+
+	__buffer->tms_utime = clock();
+	__buffer->tms_stime = 0;
+	__buffer->tms_cstime = 0;
+	__buffer->tms_cutime = 0;
+	return __buffer->tms_utime;
+}
+//#endif
+
 /* static variables to protect gc from interrupt */
 static int in_gc = 0, gc_interrupt = FALSE;
 static time_t time_stamp;
@@ -448,11 +468,20 @@ LOCAL char *xfgets(s, n)
 }
 
 #ifdef XLISP_STAT
+
+#ifdef max
+#undef max
+#endif
+
 int max(x, y)
      int x, y;
 {
   return((x > y) ? x : y);
 }
+
+#ifdef min
+#undef min
+#endif
 
 int min(x, y)
      int x, y;
