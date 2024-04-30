@@ -938,7 +938,7 @@ extern VOID osclose();
 #define AFMT            "%lx"
 #endif
 #ifndef FIXTYPE
-#define FIXTYPE         long
+#define FIXTYPE         intptr_t
 #endif
 #ifdef ANSI /* ANSI C Compilers already define this! */
 #include <limits.h>
@@ -981,7 +981,7 @@ extern VOID osclose();
 #define FLOTYPE         double
 #endif
 #ifndef OFFTYPE
-#define OFFTYPE         unsigned long
+#define OFFTYPE         uintptr_t
 #endif
 #ifndef CVPTR
 #define CVPTR(x)        ((OFFTYPE)(x))

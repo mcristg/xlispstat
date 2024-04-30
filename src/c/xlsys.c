@@ -659,8 +659,8 @@ LVAL xnpaddr(V)
   LVAL p = xlganatptr();
   xllastarg();
 #ifdef BIGNUMS
-  if ((unsigned long) getnpaddr(p) > MAXFIX)
-    return cvtulongbignum((unsigned long) getnpaddr(p), 0);
+  if ((uintptr_t) getnpaddr(p) > MAXFIX)
+    return cvtulongbignum((uintptr_t) getnpaddr(p), 0);
 #endif /* BIGNUMS */
   return cvfixnum((FIXTYPE) getnpaddr(p));
 }

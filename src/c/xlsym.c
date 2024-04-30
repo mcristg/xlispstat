@@ -338,7 +338,7 @@ int xlhash P2C(LVAL, obj, int, len)
 {
     int i;
     unsigned long tot;
-    union {FIXTYPE i; float j; unsigned FIXTYPE k;} swizzle;
+    union {FIXTYPE i; float j; uintptr_t k;} swizzle;
 
     hashloop:   /* iterate on conses */
     switch (ntype(obj)) {

@@ -1315,8 +1315,8 @@ The count is also maintained in a slot.
 
 LOCAL VOID rehash_hashdata P3H(LVAL, LVAL, LVAL);
 LOCAL VOID rehash_hashtable P1H(LVAL);
-LOCAL unsigned FIXTYPE eqlhash P1H(LVAL);
-LOCAL unsigned FIXTYPE equalhash P1H(LVAL);
+LOCAL uintptr_t eqlhash P1H(LVAL);
+LOCAL uintptr_t equalhash P1H(LVAL);
 LOCAL int hthash P3H(LVAL, int, LVAL);
 
 
@@ -1348,10 +1348,10 @@ LOCAL VOID rehash_hashtable P1C(LVAL, table)
   xlpop();
 }  
 
-LOCAL unsigned FIXTYPE eqlhash P1C(LVAL, x)
+LOCAL uintptr_t eqlhash P1C(LVAL, x)
 {
-  union {FIXTYPE i; FLOTYPE j; unsigned FIXTYPE k;} swizzle;
-  unsigned FIXTYPE temp;
+  union {FIXTYPE i; FLOTYPE j; uintptr_t k;} swizzle;
+  uintptr_t temp;
 
   switch (ntype(x)) {
   case FIXNUM:
@@ -1375,13 +1375,13 @@ LOCAL unsigned FIXTYPE eqlhash P1C(LVAL, x)
   case COMPLEX:
     return (eqlhash(getreal(x)) << 2) ^ eqlhash(getimag(x));
   default:
-    return (unsigned FIXTYPE) CVPTR(x);
+    return (uintptr_t) CVPTR(x);
   }
 }
 
-LOCAL unsigned FIXTYPE equalhash P1C(LVAL, x)
+LOCAL uintptr_t equalhash P1C(LVAL, x)
 {
-  unsigned FIXTYPE temp;
+  uintptr_t temp;
 
   temp = 0;
  hashloop:
