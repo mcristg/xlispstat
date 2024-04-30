@@ -29,7 +29,7 @@ LOCAL VOID getpoisarg P1H(double *);
 LOCAL double poisson_cdf P2H(int, double);
 LOCAL int binomial_quant P3H(double, int, double);
 LOCAL int poisson_quant P2H(double, double);
-LOCAL poisson_rand P1H(double);
+LOCAL int poisson_rand P1H(double);
 LOCAL int binomial_rand P2H(int, double);
 
 /* numerical distribution function */
