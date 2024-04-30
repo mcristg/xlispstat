@@ -1,0 +1,7 @@
+Makefile
+config.log
+config.status
+shlibconfig.sh
+src/c/Makefile
+src/include/xlconfig.h
+src/c/*.o
