@@ -75,7 +75,7 @@ VOID osinit(name)
 
 VOID osfinish()
 {
-  CONTEXT cntxt;
+  xlsCONTEXT cntxt;
   xlbegin(&cntxt,CF_TOPLEVEL|CF_CLEANUP|CF_BRKLEVEL,(LVAL)1);
   if (XL_SETJMP(cntxt.c_jmpbuf))
     exit(0);

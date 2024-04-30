@@ -4,11 +4,16 @@ config.status
 shlibconfig.sh
 *.exe
 xlispstat
+xlisp
+*.wks
 Autoload/*.fsl
 src/c/Makefile
 src/include/xlconfig.h
 src/c/*.o
 src/c/foreign.h
 src/c/*.exe
+src/c/X11WINDOWSxlisp
+src/c/xlisp
+src/lsp/*.wks
 src/lsp/*.fsl
 src/lsp/compiler/*.fsl
