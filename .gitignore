@@ -2,7 +2,9 @@ Makefile
 config.log
 config.status
 shlibconfig.sh
+*.exe
 src/c/Makefile
 src/include/xlconfig.h
 src/c/*.o
 src/c/foreign.h
+src/c/*.exe
