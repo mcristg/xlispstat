@@ -137,7 +137,7 @@ char        *name,*rname;
     char *cp;
     char pathbuf[FNAMEMAX+1];   /* copy of path part of name */
     char curdir[FNAMEMAX+1];    /* current directory */
-    char *fname;        /* pointer to file name part of name */
+    char *fname, *dummy;        /* pointer to file name part of name */
     
     /* parse any drive specifier */
 
@@ -159,7 +159,9 @@ char        *name,*rname;
 
         /* get the current directory of the selected drive */
         
-        getcwd(curdir, FNAMEMAX);
+        dummy = getcwd(curdir, FNAMEMAX);
+        /* fixed warning: ignoring return value of ‘getcwd’ */
+        (void*)dummy;
 
         /* peel off "../"s */
         while (strncmp(pathbuf, "../", 3) == 0) {
@@ -549,7 +551,7 @@ LOCAL int line_available()
   FD_ZERO(&readmask);
   FD_SET(fileno(stdin), &readmask);
 
-  result = select(ndfs, (int *) &readmask, NULL, NULL, &tv);
+  result = select(ndfs, &readmask, NULL, NULL, &tv);
   if (result > 0) return(TRUE);
   /* *** should merge the select here with the one for blocking ***/
   else return(StBlockForInput());

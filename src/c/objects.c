@@ -1260,7 +1260,7 @@ LVAL xsobject_isnew(V)
 VOID xsaddmsg P2C(LVAL, object, char *, str)
 {
   LVAL fcn;
-  static offset = FIRST_METHOD_OFFSET;
+  static int offset = FIRST_METHOD_OFFSET;
 
   xlsave1(fcn);
   fcn = cvsubr(funtab[offset].fd_subr,funtab[offset].fd_type,offset);

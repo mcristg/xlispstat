@@ -60,7 +60,7 @@ static FILE *fp;
 /**************************************************************************/
 
 /* set up global variables and print the postscript preamble */
-psputinit(file, cols, rows, scale )
+void psputinit(file, cols, rows, scale )
      FILEP file;
      int cols, rows;
      double scale;
@@ -120,7 +120,7 @@ psputinit(file, cols, rows, scale )
 }
 
 /* enter a bit into the image */
-psputbit(b)
+void psputbit(b)
      int b;
 {
   if ( bitsperitem == 8 ) {
@@ -133,7 +133,7 @@ psputbit(b)
 }
 
 /* clean up and print the showpage command */
-psputrest( )
+void psputrest( )
 {
   if ( bitsperitem > 0 )
     putitem( );
