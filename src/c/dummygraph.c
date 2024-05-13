@@ -2,140 +2,140 @@
 /* Additions to Xlisp 2.1, Copyright (c) 1989 by David Michael Betz    */
 /* You may give out copies of this software; for conditions see the    */
 /* file COPYING included with this distribution.                       */
+extern void xlfail(char*);
+void StInitGraphics() {}
 
-StInitGraphics() {}
+int StScreenHasColor() { return(0); }
+void StGetScreenSize() {}
+void StFlushGraphics(){}
+void StWSetTitle() {}
+void StHideWindow() {}
+void StShowWindow() {}
+int StHasWindows() { return(0); }
 
-StScreenHasColor() { return(0); }
-StGetScreenSize() {}
-StFlushGraphics(){}
-StWSetTitle() {}
-StHideWindow() {}
-StShowWindow() {}
-StHasWindows() { return(0); }
+void StWSetLocation() { xlfail("not supported"); }
+void StWGetLocation() { xlfail("not supported"); }
+void StWGetSize() { xlfail("not supported"); }
+void StWSetSize() { xlfail("not supported"); }
+void StGWSetSize() { xlfail("not supported"); }
+void StGWShowWindow() { xlfail("not supported"); }
+void IViewWindowGetObject() { xlfail("not supported"); }
+void IViewWindowWinInfo() { xlfail("not supported"); }
+int StGWWinInfoSize() { return(1); }
+void StGWInitWinInfo() {}
+void IViewGetNewBrushSize() { xlfail("not supported"); }
+void StGWInitialDraw() { xlfail("not supported"); }
+void StGWFrameRect() { xlfail("not supported"); }
+void StGWDrawMode() { xlfail("not supported"); }
+void StGWSetDrawMode() { xlfail("not supported"); }
+void StGWLineType() { xlfail("not supported"); }
+void StGWSetLineType() { xlfail("not supported"); }
+void StGWWhileButtonDown() { xlfail("not supported"); }
 
-StWSetLocation() { xlfail("not supported"); }
-StWGetLocation() { xlfail("not supported"); }
-StWGetSize() { xlfail("not supported"); }
-StWSetSize() { xlfail("not supported"); }
-StGWSetSize() { xlfail("not supported"); }
-StGWShowWindow() { xlfail("not supported"); }
-IViewWindowGetObject() { xlfail("not supported"); }
-IViewWindowWinInfo() { xlfail("not supported"); }
-StGWWinInfoSize() { return(1); }
-StGWInitWinInfo() {}
-IViewGetNewBrushSize() { xlfail("not supported"); }
-StGWInitialDraw() { xlfail("not supported"); }
-StGWFrameRect() { xlfail("not supported"); }
-StGWDrawMode() { xlfail("not supported"); }
-StGWSetDrawMode() { xlfail("not supported"); }
-StGWLineType() { xlfail("not supported"); }
-StGWSetLineType() { xlfail("not supported"); }
-StGWWhileButtonDown() { xlfail("not supported"); }
+void IViewWindowNew() { xlfail("not supported"); }
+void StGWSetIdleOn() { xlfail("not supported"); }
+void StGWSetObject() {}
+void StGWSetDrawColor() { xlfail("not supported"); }
+void StGWSetBackColor() { xlfail("not supported"); }
+void StGWGetScreenSize() { xlfail("not supported"); }
+void StGWSetHasHscroll() { xlfail("not supported"); }
+void StGWSetHasVscroll() { xlfail("not supported"); }
+void StGWIdleOn() { xlfail("not supported"); }
+void StGWRemove() { xlfail("not supported"); }
+void StGWSetTitle() { xlfail("not supported"); }
+void StGWSetUseColor() { xlfail("not supported"); }
+void StGWCanvasWidth() { xlfail("not supported"); }
+void StGWCanvasHeight() { xlfail("not supported"); }
+void StGWDrawColor() { xlfail("not supported"); }
+void StGWBackColor() { xlfail("not supported"); }
+void StGWUseColor() { xlfail("not supported"); }
+void StGWReverseColors() { xlfail("not supported"); }
+void StGWGetViewRect() { xlfail("not supported"); }
+void StGWSetLineWidth() { xlfail("not supported"); }
+void StGWGetLineWidth() { xlfail("not supported"); }
+void StGWHasHscroll() { xlfail("not supported"); }
+void StGWHasVscroll() { xlfail("not supported"); }
+void StGWSetScroll() { xlfail("not supported"); }
+void StGWGetScroll() { xlfail("not supported"); }
+void StGWSetHscrollIncs() { xlfail("not supported"); }
+void StGWSetVscrollIncs() { xlfail("not supported"); }
+void StGWGetHscrollIncs() { xlfail("not supported"); }
+void StGWGetVscrollIncs() { xlfail("not supported"); }
+void StGWDrawLine() { xlfail("not supported"); }
+void StGWEraseRect() { xlfail("not supported"); }
+void StGWPaintRect() { xlfail("not supported"); }
+void StGWEraseOval() { xlfail("not supported"); }
+void StGWFrameOval() { xlfail("not supported"); }
+void StGWPaintOval() { xlfail("not supported"); }
+void StGWTextAscent() { xlfail("not supported"); }
+void StGWTextWidth() { xlfail("not supported"); }
+void StGWDrawStringUp() { xlfail("not supported"); }
+void StGWDrawString() { xlfail("not supported"); }
+void StGWDrawTextUp() { xlfail("not supported"); }
+void StGWDrawText() { xlfail("not supported"); }
+void StGWDrawSymbol() { xlfail("not supported"); }
+void StGWReplaceSymbol() { xlfail("not supported"); }
+void StGWStartBuffering() { xlfail("not supported"); }
+void StGWBufferToScreen() { xlfail("not supported"); }
+void StGWSetClipRect() { xlfail("not supported"); }
+void StGWGetClipRect() { xlfail("not supported"); }
+void StGWSetCursor() { xlfail("not supported"); }
+void StGWCursor() { xlfail("not supported"); }
+void StGWResetBuffer() { xlfail("not supported"); }
+void StGWSetColRefCon() {}
+void StGWGetColRefCon() { xlfail("not supported"); }
+void StGWSetSymRefCon() {}
+void StGWGetSymRefCon() { xlfail("not supported"); }
+void StGWSetCursRefCon() {}
+void StGWGetCursRefCon() { xlfail("not supported"); }
+void StGWFreeCursor() { xlfail("not supported"); }
+void StGWMakeCursor() { xlfail("not supported"); }
+void StGWMakeResCursor() { xlfail("not supported"); }
+void StGWErasePoly() { xlfail("not supported"); }
+void StGWPaintArc() { xlfail("not supported"); }
+void StGWEraseArc() { xlfail("not supported"); }
+void StGWFrameArc() { xlfail("not supported"); }
+void StGWFreeColor() { xlfail("not supported"); }
+void StGWMakeColor() { xlfail("not supported"); }
+void StGWTextDescent() { xlfail("not supported"); }
+void StGWFramePoly() { xlfail("not supported"); }
+void StGWPaintPoly() { xlfail("not supported"); }
+void StGWGetRefCon() { xlfail("not supported"); }
+void StGWSetRefCon() { xlfail("not supported"); }
+void StGWSetFreeMem() { xlfail("not supported"); }
+void StGWIsActive() { xlfail("not supported"); }
+void StGWGetSymbolSize() { xlfail("not supported"); }
+void StGWDumpImage() { xlfail("not supported"); }
+void StGWDrawPoint() { xlfail("not supported"); }
+void StGWDrawBitmap() { xlfail("not supported"); }
 
-IViewWindowNew() { xlfail("not supported"); }
-StGWSetIdleOn() { xlfail("not supported"); }
-StGWSetObject() {}
-StGWSetDrawColor() { xlfail("not supported"); }
-StGWSetBackColor() { xlfail("not supported"); }
-StGWGetScreenSize() { xlfail("not supported"); }
-StGWSetHasHscroll() { xlfail("not supported"); }
-StGWSetHasVscroll() { xlfail("not supported"); }
-StGWIdleOn() { xlfail("not supported"); }
-StGWRemove() { xlfail("not supported"); }
-StGWSetTitle() { xlfail("not supported"); }
-StGWSetUseColor() { xlfail("not supported"); }
-StGWCanvasWidth() { xlfail("not supported"); }
-StGWCanvasHeight() { xlfail("not supported"); }
-StGWDrawColor() { xlfail("not supported"); }
-StGWBackColor() { xlfail("not supported"); }
-StGWUseColor() { xlfail("not supported"); }
-StGWReverseColors() { xlfail("not supported"); }
-StGWGetViewRect() { xlfail("not supported"); }
-StGWSetLineWidth() { xlfail("not supported"); }
-StGWGetLineWidth() { xlfail("not supported"); }
-StGWHasHscroll() { xlfail("not supported"); }
-StGWHasVscroll() { xlfail("not supported"); }
-StGWSetScroll() { xlfail("not supported"); }
-StGWGetScroll() { xlfail("not supported"); }
-StGWSetHscrollIncs() { xlfail("not supported"); }
-StGWSetVscrollIncs() { xlfail("not supported"); }
-StGWGetHscrollIncs() { xlfail("not supported"); }
-StGWGetVscrollIncs() { xlfail("not supported"); }
-StGWDrawLine() { xlfail("not supported"); }
-StGWEraseRect() { xlfail("not supported"); }
-StGWPaintRect() { xlfail("not supported"); }
-StGWEraseOval() { xlfail("not supported"); }
-StGWFrameOval() { xlfail("not supported"); }
-StGWPaintOval() { xlfail("not supported"); }
-StGWTextAscent() { xlfail("not supported"); }
-StGWTextWidth() { xlfail("not supported"); }
-StGWDrawStringUp() { xlfail("not supported"); }
-StGWDrawString() { xlfail("not supported"); }
-StGWDrawTextUp() { xlfail("not supported"); }
-StGWDrawText() { xlfail("not supported"); }
-StGWDrawSymbol() { xlfail("not supported"); }
-StGWReplaceSymbol() { xlfail("not supported"); }
-StGWStartBuffering() { xlfail("not supported"); }
-StGWBufferToScreen() { xlfail("not supported"); }
-StGWSetClipRect() { xlfail("not supported"); }
-StGWGetClipRect() { xlfail("not supported"); }
-StGWSetCursor() { xlfail("not supported"); }
-StGWCursor() { xlfail("not supported"); }
-StGWResetBuffer() { xlfail("not supported"); }
-StGWSetColRefCon() {}
-StGWGetColRefCon() { xlfail("not supported"); }
-StGWSetSymRefCon() {}
-StGWGetSymRefCon() { xlfail("not supported"); }
-StGWSetCursRefCon() {}
-StGWGetCursRefCon() { xlfail("not supported"); }
-StGWFreeCursor() { xlfail("not supported"); }
-StGWMakeCursor() { xlfail("not supported"); }
-StGWMakeResCursor() { xlfail("not supported"); }
-StGWErasePoly() { xlfail("not supported"); }
-StGWPaintArc() { xlfail("not supported"); }
-StGWEraseArc() { xlfail("not supported"); }
-StGWFrameArc() { xlfail("not supported"); }
-StGWFreeColor() { xlfail("not supported"); }
-StGWMakeColor() { xlfail("not supported"); }
-StGWTextDescent() { xlfail("not supported"); }
-StGWFramePoly() { xlfail("not supported"); }
-StGWPaintPoly() { xlfail("not supported"); }
-StGWGetRefCon() { xlfail("not supported"); }
-StGWSetRefCon() { xlfail("not supported"); }
-StGWSetFreeMem() { xlfail("not supported"); }
-StGWIsActive() { xlfail("not supported"); }
-StGWGetSymbolSize() { xlfail("not supported"); }
-StGWDumpImage() { xlfail("not supported"); }
-StGWDrawPoint() { xlfail("not supported"); }
-StGWDrawBitmap() { xlfail("not supported"); }
+void DialogRemove() { xlfail("not supported"); }
+void DialogAllocate() { xlfail("not supported"); }
+void DialogSetDefaultButton() { xlfail("not supported"); }
+void DialogGetModalItem() { xlfail("not supported"); }
+void DialogButtonGetDefaultSize() { xlfail("not supported"); }
+void DialogToggleGetDefaultSize() { xlfail("not supported"); }
+void DialogToggleItemValue() { xlfail("not supported"); }
+void DialogTextGetDefaultSize() { xlfail("not supported"); }
+void DialogTextItemText() { xlfail("not supported"); }
+void DialogChoiceGetDefaultSize() { xlfail("not supported"); }
+void DialogChoiceItemValue() { xlfail("not supported"); }
+void DialogScrollGetDefaultSize() { xlfail("not supported"); }
+void DialogScrollItemValue() { xlfail("not supported"); }
+void DialogScrollItemMax() { xlfail("not supported"); }
+void DialogScrollItemMin() { xlfail("not supported"); }
+void DialogListGetDefaultSize() { xlfail("not supported"); }
+void DialogListItemSetText() { xlfail("not supported"); }
+void DialogListItemSelection() { xlfail("not supported"); }
 
-DialogRemove() { xlfail("not supported"); }
-DialogAllocate() { xlfail("not supported"); }
-DialogSetDefaultButton() { xlfail("not supported"); }
-DialogGetModalItem() { xlfail("not supported"); }
-DialogButtonGetDefaultSize() { xlfail("not supported"); }
-DialogToggleGetDefaultSize() { xlfail("not supported"); }
-DialogToggleItemValue() { xlfail("not supported"); }
-DialogTextGetDefaultSize() { xlfail("not supported"); }
-DialogTextItemText() { xlfail("not supported"); }
-DialogChoiceGetDefaultSize() { xlfail("not supported"); }
-DialogChoiceItemValue() { xlfail("not supported"); }
-DialogScrollGetDefaultSize() { xlfail("not supported"); }
-DialogScrollItemValue() { xlfail("not supported"); }
-DialogScrollItemMax() { xlfail("not supported"); }
-DialogScrollItemMin() { xlfail("not supported"); }
-DialogListGetDefaultSize() { xlfail("not supported"); }
-DialogListItemSetText() { xlfail("not supported"); }
-DialogListItemSelection() { xlfail("not supported"); }
-
-StMObDisposeMach () {}
-StMObDeleteItem () {}
-StMObSetItemProp () {}
-StMObAppendItems () {}
-StMObAllocateMach () {}
-StMObRemove () {}
-StMObInstalled () { return(0); }
-StMObEnable () {}
-StMObInstall () {}
-StMObPopup () {}
+void StMObDisposeMach () {}
+void StMObDeleteItem () {}
+void StMObSetItemProp () {}
+void StMObAppendItems () {}
+void StMObAllocateMach () {}
+void StMObRemove () {}
+int StMObInstalled () { return(0); }
+void StMObEnable () {}
+void StMObInstall () {}
+void StMObPopup () {}
 

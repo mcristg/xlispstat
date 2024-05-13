@@ -419,6 +419,7 @@ VOID oscheck()
 {
 }
 
+extern void statsymbols();
 /* -- ossymbols - enter os-specific symbols */
 VOID ossymbols()
 {

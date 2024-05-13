@@ -48,7 +48,7 @@ XLGLOBAL LVAL a_complex;
 XLGLOBAL LVAL s_rtcase;
 #endif
 #ifdef PACKAGES
-XLGLOBAL LVAL xlisppack, xlkeypack, xluserpack, s_package;
+XLGLOBAL LVAL xlisppack, xlkeypack, xluserpack, xlclpack, s_package;
 #endif /* PACKAGES */
 XLGLOBAL LVAL s_load;
 
