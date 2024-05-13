@@ -60,7 +60,7 @@
 
 (in-package "XLISP")
 
-(defvar *help-file-name*)
+(defvar *help-file-name* nil)
 (defvar *help-stream*)
 (defvar *line-length* 78 "Line length used in printing help messages")
 (defvar *help-loaded* nil)
@@ -106,3 +106,9 @@
     (load "statinit" :if-does-not-exist nil)))
 
 (setf *startup-functions* '(use-conditions initialize-system))
+
+#+win32 
+(progn
+  (setf *features* (remove :BACKQUOTE *features*))
+  (push :BACKQUOTE *features*)
+  (setf *features* (remove :UNIX *features*)))
