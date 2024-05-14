@@ -1,4 +1,5 @@
 ; initialization file for XLISP-STAT 2.1
+(xlisp:in-package :xlisp)
 
 (defun xlisp::small-machine-p () nil)
 (export 'xlisp::small-machine-p 'xlisp)
@@ -26,6 +27,7 @@
 (load "conditns")
 (load "shlib")
 #+unix (load "cmpload")
+
 
 ; initialize to disable breaks and trace back
 ;(setf *breakenable* t)
@@ -107,8 +109,4 @@
 
 (setf *startup-functions* '(use-conditions initialize-system))
 
-#+win32 
-(progn
-  (setf *features* (remove :BACKQUOTE *features*))
-  (push :BACKQUOTE *features*)
-  (setf *features* (remove :UNIX *features*)))
+
