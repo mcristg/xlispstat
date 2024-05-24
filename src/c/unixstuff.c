@@ -152,6 +152,13 @@ VOID xoserror(msg)
     ostputc(*p);
 }
 
+#if defined(WIN32) && ! defined(__MINGW64__)
+extern int _chdir(const char *dirname);
+extern char *_getcwd(char *buffer,int maxlen);
+#define getcwd _getcwd
+#define chdir _chdir
+#endif
+
 #ifdef FILETABLE
 int truename(name, rname)
 char        *name,*rname;

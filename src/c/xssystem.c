@@ -5,6 +5,12 @@
 /* file COPYING included with this distribution.                       */
 
 #include "xlisp.h"
+#include <stdio.h>
+
+#if defined(WIN32) && ! defined(__MINGW64__)
+#define popen _popen
+#define pclose _pclose
+#endif
 
 extern LVAL s_true, s_stdout;
 

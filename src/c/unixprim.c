@@ -43,6 +43,11 @@
 #include "xlisp.h"
 #include "osdefs.h"
 
+#if defined(WIN32) && ! defined(__MINGW64__)
+#define popen _popen
+#define pclose _pclose
+#endif
+
 /* Function Prototypes */
 LOCAL FILEP ospipeopen _((char *name, char *mode));
 LOCAL int ospipeclose _((FILEP f));

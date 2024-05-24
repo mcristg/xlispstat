@@ -7,9 +7,13 @@
 #include "xlisp.h"
 #include "xlstat.h"
 
+#ifndef WIN32
 #ifndef ANSI
-extern ALLOCTYPE *calloc(), *realloc();
-#endif
+ extern ALLOCTYPE *calloc(), *realloc();
+#endif /* ANSI */
+#else
+ #include <stdlib.h>
+#endif /* WIN32 */
 
 /**************************************************************************/
 /**                                                                      **/

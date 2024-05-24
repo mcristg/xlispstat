@@ -14,6 +14,26 @@
 #endif
 #endif
 
+#if defined(WIN32) && ! defined(__MINGW64__)
+
+#ifndef S_IFIFO
+#define	S_IFIFO		0010000		/* [XSI] named pipe (fifo) */
+#endif
+
+#ifndef S_IFBLK
+#define	S_IFBLK		0060000		/* [XSI] block special */
+#endif
+
+#ifndef _S_ISTYPE
+#define _S_ISTYPE(mode, mask)  (((mode) & _S_IFMT) == (mask))
+#define S_ISREG(mode) _S_ISTYPE((mode), _S_IFREG)
+#define S_ISCHR(mode) _S_ISTYPE((mode), S_IFCHR)
+#define S_ISBLK(mode) _S_ISTYPE((mode), S_IFBLK)
+#define S_ISDIR(mode) _S_ISTYPE((mode), _S_IFDIR)
+#define S_ISFIFO(mode) _S_ISTYPE((mode), S_IFIFO)
+#endif
+#endif
+
 /* forward declarations */
 LOCAL LVAL printit P2H(int, int);
 LOCAL FIXTYPE flatsize P2H(LVAL, int);

@@ -22,9 +22,13 @@ typedef struct window_data {
 #define integer int
 #define doublereal double
 
+#ifndef WIN32
 #ifndef ANSI
-extern char *calloc(), *malloc(), *realloc();
+ extern char *calloc(), *malloc(), *realloc();
 #endif /* ANSI */
+#else
+ #include <stdlib.h>
+#endif /* WIN32 */
 
 #ifdef MSDOS
 #ifdef _Windows

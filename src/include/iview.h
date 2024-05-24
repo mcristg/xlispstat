@@ -1,3 +1,5 @@
+#ifndef _IVIEW
+#define _IVIEW
 #define BASIC_IVIEW 0
 
 typedef int ColorCode;
@@ -116,6 +118,13 @@ extern Rect scroll_bar_bounds();
 #define IVIEW_WINDOW Window
 #define IVIEW_MENU Menu
 #endif /* UNIX */
+
+#if defined(WIN32) && ! defined(__MINGW64__)
+#define IVIEW_WINDOW long
+#define IVIEW_MENU long
+#define StGWWinInfo VOID
+#define StGWWinInfo VOID
+#endif
 
 #ifdef SUNVIEW
 typedef struct {
@@ -307,3 +316,5 @@ typedef struct iview_data {
 } *IViewData;
 
 #define IVIEW_WINDOW_NULL(w) (w == (IVIEW_WINDOW) 0)
+
+#endif //_IVIEW

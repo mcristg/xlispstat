@@ -17,3 +17,4 @@ src/c/xlisp
 src/lsp/*.wks
 src/lsp/*.fsl
 src/lsp/compiler/*.fsl
+build/

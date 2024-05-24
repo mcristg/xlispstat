@@ -4,6 +4,7 @@
 /* COPYING included with this distribution.                              */
 
 #include "xlisp.h"
+#include <stdlib.h>
 
 /* symbol parser modes */
 #define DONE	0

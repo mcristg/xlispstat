@@ -4,6 +4,7 @@
 /* COPYING included with this distribution.                              */
 
 #include "xlisp.h"
+#include <stdlib.h>
 
 /* forward declarations */
 LOCAL VOID breakloop P5H(char *, char *, char *, LVAL, int);
@@ -30,6 +31,7 @@ VOID xlfail P1C(char *, emsg)
 {
     xlerror(emsg,s_unbound);
 }
+
 
 /* xlerror - handle a fatal error */
 LVAL xlerror P2C(char *, emsg, LVAL, arg)

@@ -12,9 +12,13 @@ int do_plot(struct curve_points *plots,
 	    double xmin, double xmax, double ymin, double ymax);
 
 extern LVAL coerce_to_list();
+#ifndef WIN32
 #ifndef ANSI
-extern char *calloc();
-#endif
+ extern char *calloc();
+#endif /* ANSI */
+#else
+ #include <stdlib.h>
+#endif /* WIN32 */
 
 static double NiceValue(double x)
 {

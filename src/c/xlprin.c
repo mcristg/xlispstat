@@ -7,6 +7,7 @@
 #ifdef XLISP_STAT
 #include "xlstat.h"
 #endif /* XLISP_STAT */
+#include <stdlib.h>
 
 /* forward declarations */
 LOCAL VOID putpacksym P3H(LVAL, LVAL, int);

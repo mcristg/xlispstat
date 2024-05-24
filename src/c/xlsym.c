@@ -532,7 +532,6 @@ VOID xlsinit(V)
 	xlclpack = makepackage("COMMON-LISP");
 	obarray = cons(xlclpack, obarray);
 	add_nickname("CL", xlclpack);
-	//use_package(xlisppack, xlclpack);
 	
     xlkeypack = makepackage("KEYWORD");
     obarray = cons(xlkeypack, obarray);

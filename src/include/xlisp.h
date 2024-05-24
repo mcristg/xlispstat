@@ -659,7 +659,9 @@ extern int osopen();
 /* use default FILETABLE declaration for OSCLOSE */
 #endif
 /* Unix filenames can be long! */
+#ifndef WIN32
 #include <sys/param.h>
+#endif
 #ifndef MAXPATHLEN
 #define MAXPATHLEN  1024
 #endif
@@ -693,7 +695,9 @@ extern int osopen();
 /* use default FILETABLE declaration for OSCLOSE */
 #endif
 /* MVS/CMS filenames can be long! */
+#ifndef WIN32
 #include <sys/param.h>
+#endif //WIN32
 #ifndef MAXPATHLEN
   /* Some versions of SAS/C define this, others don't... */
 #define MAXPATHLEN  1024
@@ -1135,11 +1139,15 @@ extern int stackreport(VOID);
 #include <stdlib.h>
 #endif
 
+#ifndef WIN32
 #ifndef ANSI
-extern char *malloc(), *calloc();
-extern VOID free();
-extern int system();
+ extern char *malloc(), *calloc();
+ extern VOID free();
+ extern int system();
 #endif /* ANSI */
+#else
+ #include <stdlib.h>
+#endif /* WIN32 */
 
 #ifdef ANSI /* thanks for this trick go to Hume Smith */
 #define _(x) x
@@ -1863,6 +1871,11 @@ extern int checkfeatures _((LVAL arg, int which));  /* features featuure */
                    && ((ieeehi(x) & 0xFFFFFL) != 0 || ieeelo(x) != 0))
 #endif
 #endif
+
+#if defined(WIN32) && ! defined(__MINGW64__)
+#define is_nan(x) isnan(x)
+#define is_finite(x) isfinite(x)
+#endif 
 
 #include "xlftab.h"
 #include "xlglob.h"
