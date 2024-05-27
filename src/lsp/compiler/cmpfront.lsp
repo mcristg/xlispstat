@@ -288,7 +288,9 @@ with-standard-io-syntax
 	 (*cmp-macros* nil)
 	 (*cmp-setf* nil)
 	 (*cmp-structs* nil)
-	 (iname (merge-pathnames ".lsp" file)))
+	 (iname (if (search ".lisp" file) 
+              (merge-pathnames ".lisp" file)
+              (merge-pathnames ".lsp" file))))
     (with-open-file (in iname)
       (with-open-file (out temporary-file :direction :output)
         (when *compile-verbose*
