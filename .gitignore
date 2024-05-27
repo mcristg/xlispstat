@@ -18,3 +18,4 @@ src/lsp/*.wks
 src/lsp/*.fsl
 src/lsp/compiler/*.fsl
 build/
+src/include/foreign.h

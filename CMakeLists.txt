@@ -4,6 +4,9 @@ PROJECT(xlisp)
 
 set(CMAKE_C_STANDARD 99)
 
+file(COPY_FILE ${CMAKE_CURRENT_SOURCE_DIR}/src/include/xlconfig.h.win ${CMAKE_CURRENT_SOURCE_DIR}/src/include/xlconfig.h)
+file(COPY_FILE ${CMAKE_CURRENT_SOURCE_DIR}/src/include/sysvr4-foreign.h ${CMAKE_CURRENT_SOURCE_DIR}/src/include/foreign.h)
+
 #add_compile_definitions(UNIX)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/include
                     ${CMAKE_CURRENT_SOURCE_DIR}/src/wintimes
