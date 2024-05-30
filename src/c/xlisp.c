@@ -36,8 +36,7 @@ LOCAL VOID toplevelloop(V);
 #ifdef MACINTOSH
 int main(void)
 #else
-int main(argc,argv)
-     int argc; char *argv[];
+int main _((int argc, char *argv[]))
 #endif /* MACINTOSH */
 {
     char *transcript;

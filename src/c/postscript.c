@@ -60,10 +60,7 @@ static FILE *fp;
 /**************************************************************************/
 
 /* set up global variables and print the postscript preamble */
-void psputinit(file, cols, rows, scale )
-     FILEP file;
-     int cols, rows;
-     double scale;
+void psputinit(FILEP file, int cols, int rows, double scale)
 {
   int scols, srows, left, bottom, top, right;
   
@@ -120,8 +117,7 @@ void psputinit(file, cols, rows, scale )
 }
 
 /* enter a bit into the image */
-void psputbit(b)
-     int b;
+void psputbit(int b)
 {
   if ( bitsperitem == 8 ) {
     putitem( );
@@ -148,8 +144,7 @@ void psputrest( )
 /**                                                                      **/
 /**************************************************************************/
 
-LOCAL VOID putrlitem( rlitem )
-     int rlitem;
+LOCAL VOID putrlitem( int rlitem )
 {
   if ( rlitemsperline == 30 ) {
     putc('\n', fp);

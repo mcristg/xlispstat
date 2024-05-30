@@ -34,6 +34,8 @@
 #endif
 #endif
 
+VOID osclose(FILEP f);
+
 /* forward declarations */
 LOCAL LVAL printit P2H(int, int);
 LOCAL FIXTYPE flatsize P2H(LVAL, int);

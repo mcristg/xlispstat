@@ -120,6 +120,8 @@ extern Rect scroll_bar_bounds();
 #endif /* UNIX */
 
 #if defined(WIN32) && ! defined(__MINGW64__)
+#undef IVIEW_WINDOW
+#undef IVIEW_MENU
 #define IVIEW_WINDOW long
 #define IVIEW_MENU long
 #define StGWWinInfo VOID

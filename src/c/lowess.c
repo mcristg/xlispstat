@@ -139,7 +139,7 @@ static VOID lowest P11C(double *, x, double *, y, int, n, double, xs, double *, 
   }
 }
  
-#ifdef ANSI
+#if defined(ANSI) || defined(WIN32)
 static int compar(const void *pa, const void *pb)
 #else
 static int compar(pa, pb)

@@ -10,8 +10,6 @@
 int do_plot(struct curve_points *plots,
 	    int pcount,
 	    double xmin, double xmax, double ymin, double ymax);
-
-extern LVAL coerce_to_list();
 #ifndef WIN32
 #ifndef ANSI
  extern char *calloc();

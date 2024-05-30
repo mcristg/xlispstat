@@ -100,8 +100,7 @@ LVAL Prim_POPEN()
   return cvfile(fp,iomode);
 }
 
-LOCAL FILEP ospipeopen(name, mode)
-     char *name, *mode;
+LOCAL FILEP ospipeopen(char *name,  char *mode)
 {
     int i=getslot();
     char namebuf[FNAMEMAX+1];
@@ -171,8 +170,7 @@ LVAL Prim_PCLOSE()
   return (result ? cvfixnum((FIXTYPE) result) : s_true);
 }
 
-LOCAL int ospipeclose (f)
-     FILEP f;
+LOCAL int ospipeclose (FILEP f)
 {
   int result;
 

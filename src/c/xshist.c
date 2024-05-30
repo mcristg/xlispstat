@@ -32,7 +32,7 @@ typedef struct hist {
 extern LVAL s_histogram_internals, sk_draw, sk_redraw, sk_resize, s_true,
   s_scale_type, sk_show, sk_show_window;
 
-extern LVAL xsapplysubr(), iview_isnew(), makearglist();
+extern LVAL iview_isnew(), makearglist(int, LVAL *);
 
 /* forward declarations */
 LOCAL VOID bad_hist_data(V);

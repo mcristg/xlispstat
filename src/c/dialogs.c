@@ -17,10 +17,6 @@ extern LVAL s_title, s_items, s_true, s_text, s_location, s_size,
   s_list_item_proto, sk_columns, s_modeless, sk_allocate, s_modal,
   s_hardware_address, sk_show;
 
-extern LVAL DialogGetModalItem(), DialogToggleItemValue(),
-  DialogTextItemText(), DialogChoiceItemValue(), DialogScrollItemValue(),
-  DialogScrollItemMax(), DialogScrollItemMin(), DialogListItemSelection();
-
 /* layout definitions */
 # define ITEM_GAP 10
 # define SCROLL_MIN 0

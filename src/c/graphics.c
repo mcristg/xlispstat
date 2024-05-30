@@ -24,6 +24,9 @@ extern BOOLEAN term_init;
 
 extern struct termentry term_tbl[];
 
+#ifdef max
+#undef max
+#endif
 
 #define max(a,b) ((a > b) ? a : b)
 
@@ -31,9 +34,7 @@ extern struct termentry term_tbl[];
 #define map_y(y) (int)((y-ymin)*yscale)	/* same for y */
 
 
-static double Raise(x,y)
-double x;
-int y;
+static double Raise(double x, int y)
 {
 int i;
 double val;
@@ -46,9 +47,7 @@ double val;
 }
 
 
-double make_tics(tmin,tmax,logscale)
-double tmin,tmax;
-BOOLEAN logscale;
+double make_tics(double tmin, double tmax, BOOLEAN logscale)
 {
 double xr,xnorm,tics,tic,l10;
 
@@ -71,8 +70,7 @@ double xr,xnorm,tics,tic,l10;
 	return(tic);
 }
 
-char *idx(a,b)
-char *a,b;
+char *idx(char *a, char b)
 {
 	do {
 		if (*a == b)
@@ -82,9 +80,7 @@ char *a,b;
 }
 
  
-static void num2str(num,str)
-double num;
-char str[];
+static void num2str(double num, char str[])
 {
 static char temp[80];
 double d;

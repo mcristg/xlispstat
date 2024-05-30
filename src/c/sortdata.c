@@ -22,7 +22,7 @@ LOCAL int tiebreak P2C(LVAL *, px, LVAL *, py)
 }
 
 /* comparison routine for qsort */
-#ifdef ANSI
+#if defined(ANSI) || defined(WIN32)
 LOCAL int lcomp(const void *px, const void *py)
 #else
 LOCAL int lcomp(px, py)

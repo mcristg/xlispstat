@@ -649,7 +649,7 @@ extern FILE *osopen(const char *name, const char *mode);
 #endif
 /*#define remove unlink*/   /* not all Unix systems have remove */
 #ifdef FILETABLE
-#ifdef ANSI
+#if defined(ANSI) || defined(WIN32) 
 extern int osopen(char *name, char *mode);
 #else
 extern int osopen();
@@ -806,7 +806,7 @@ extern FILEP osbopen(const char *name, const char *mode);
 #endif
 #ifndef OSCLOSE
 #define OSCLOSE osclose
-#ifdef ANSI
+#if defined(ANSI) || defined(WIN32)
 extern void osclose(int i); /* we must define this */
 #else
 extern VOID osclose();
@@ -1149,14 +1149,14 @@ extern int stackreport(VOID);
  #include <stdlib.h>
 #endif /* WIN32 */
 
-#ifdef ANSI /* thanks for this trick go to Hume Smith */
+#if defined(ANSI) || defined(WIN32) /* thanks for this trick go to Hume Smith */
 #define _(x) x
 #else
 #define _(x) ()
 #endif
 
 /* Alternate macros for prototyping, borrowed from TeX distribution */
-#ifdef ANSI
+#if defined(ANSI) || defined(WIN32)
 
 #define P1H(p1) (p1)
 #define P2H(p1,p2) (p1, p2)
@@ -1874,6 +1874,7 @@ extern int checkfeatures _((LVAL arg, int which));  /* features featuure */
 
 #if defined(WIN32) && ! defined(__MINGW64__)
 #define is_nan(x) isnan(x)
+#undef is_finite
 #define is_finite(x) isfinite(x)
 #endif 
 

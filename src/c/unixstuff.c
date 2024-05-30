@@ -42,7 +42,7 @@
 #ifdef _WIN32
 int gettimeofday(struct timeval* t,void* timezone)
 {       struct _timeb timebuffer;
-        _ftime( &timebuffer );
+        _ftime_s( &timebuffer );
         t->tv_sec=timebuffer.time;
         t->tv_usec=1000*timebuffer.millitm;
 		return 0;
@@ -106,8 +106,7 @@ LVAL xsystem()
 #endif /* XLISP_STAT */
 
 /* -- osinit - initialize */
-VOID osinit(name)
-     char *name;
+VOID osinit(char *name)
 {
   time_stamp = time((time_t *) 0);
   
@@ -143,8 +142,7 @@ VOID osreset()
 }
 
 /* -- xoserror - print an error message */
-VOID xoserror(msg)
-     char *msg;
+VOID xoserror(char *msg)
 {
   char line[STRMAX],*p;
   sprintf(line,"error: %s\n",msg);
@@ -160,8 +158,7 @@ extern char *_getcwd(char *buffer,int maxlen);
 #endif
 
 #ifdef FILETABLE
-int truename(name, rname)
-char        *name,*rname;
+int truename(char *name, char *rname)
 {
     char *cp;
     char pathbuf[FNAMEMAX+1];   /* copy of path part of name */
@@ -236,8 +233,7 @@ int getslot()
 }
 
 
-FILEP osopen(name, mode)
-  char *name, *mode;
+FILEP osopen(char *name, char *mode)
 {
     int i=getslot();
     char namebuf[FNAMEMAX+1];
@@ -263,8 +259,7 @@ FILEP osopen(name, mode)
     return i;
 }
     
-VOID osclose(f)
-  FILEP f;
+VOID osclose(FILEP f)
 {
     if (filetab[f].fp != NULL)
         fclose(filetab[f].fp);
@@ -275,9 +270,7 @@ VOID osclose(f)
     filetab[f].fp = NULL;
 }
 
-int osmtime(fname, mtime)
-     char *fname;
-     time_t *mtime;
+int osmtime(char *fname, time_t *mtime)
 {
   struct stat s;
 
@@ -311,9 +304,8 @@ LVAL dirlist P1C(char *, name)
 
 #ifdef PATHNAMES
 /* ospopen - open using a search path */
-FILEP ospopen(name, ascii)
-char *name;
-int ascii;  /* value not used in UNIX */
+FILEP ospopen(char *name, int ascii)
+/* ascii value not used in UNIX */
 {
     char *getenv();
     FILEP fp;
@@ -351,8 +343,7 @@ int ascii;  /* value not used in UNIX */
 
 /* rename argument file as backup, return success name */
 /* For new systems -- if cannot do it, just return TRUE! */
-int renamebackup(filename)
-     char *filename;
+int renamebackup(char *filename)
 {
 #ifdef XLISP_STAT
   return(TRUE);
@@ -391,8 +382,7 @@ int ostgetc()
 }
 
 /* -- ostputc - put a character to the terminal */
-VOID ostputc(ch)
-     int ch;
+VOID ostputc(int ch)
 {
   if (ch == '\n') lposition = 0;
   else lposition++;
@@ -410,8 +400,7 @@ VOID osflush()
   lindex = lcount = 0;
 }
 
-VOID osforce(fp)
-     FILEP fp;
+VOID osforce(FILEP fp)
 {
 #ifdef FILETABLE
   if (fp == CONSOLE) fflush(stdout);
@@ -435,16 +424,14 @@ VOID ossymbols()
 #endif
 }
 
-LOCAL VOID intercatch(arg)
-     int arg;
+LOCAL VOID intercatch(int arg)
 {
   signal(SIGINT, intercatch);
   if (in_gc > 0) gc_interrupt = TRUE;
   else xlsigint();
 }
 
-LOCAL VOID fpecatch(arg)
-     int arg;
+LOCAL VOID fpecatch(int arg)
 {
   signal(SIGFPE, fpecatch);
   xlfail("floating point error");
@@ -458,9 +445,7 @@ LOCAL int xostgetc()
   return(ch);
 }
 
-LOCAL char *xfgets(s, n)
-     char *s;
-     int n;
+LOCAL char *xfgets(char *s, int n)
 {
   int c;
   char *cs;
@@ -481,8 +466,7 @@ LOCAL char *xfgets(s, n)
 #undef max
 #endif
 
-int max(x, y)
-     int x, y;
+int max(int x, int y)
 {
   return((x > y) ? x : y);
 }
@@ -491,15 +475,13 @@ int max(x, y)
 #undef min
 #endif
 
-int min(x, y)
-     int x, y;
+int min(int x, int y)
 {
   return((x < y) ? x : y);
 }
 #endif /* XLISP_STAT */
 
-VOID set_gc_cursor(on) 
-     int on;
+VOID set_gc_cursor(int on)
 {
   if (on) disable_interrupts();
   else enable_interrupts();
@@ -521,8 +503,7 @@ VOID enable_interrupts()
 }
 
 #ifdef XLISP_STAT
-VOID SysBeep(n)
-     int n;
+VOID SysBeep(int n)
 {
   n = n / 10 - 1;
   do {
@@ -604,8 +585,7 @@ LVAL xgctime() {
 #ifdef XLISP_STAT
 extern char *getenv();
 
-VOID get_directory(s)
-     char *s;
+VOID get_directory(char *s)
 {
   char *libdir;
   int n;

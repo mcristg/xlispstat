@@ -48,9 +48,7 @@ int term = 1;  /* gives tek */
 #define NICE_LINE		0
 #define POINT_TYPES		6
 
-void do_point(x,y,number)
-     int x,y;
-     int number;
+void do_point(int x, int y, int number)
 {
   register int htic,vtic;
   register struct termentry *t;
@@ -127,8 +125,7 @@ void do_point(x,y,number)
 /*
  * general point routine
  */
-int line_and_point(x,y,number)
-     int x,y,number;
+int line_and_point(int x, int y, int number)
 {
   /* temporary(?) kludge to allow terminals with bad linetypes 
      to make nice marks */
@@ -173,15 +170,13 @@ int TEK40graphics()
 }
 
 
-int TEK40linetype(linetype)
-     int linetype;
+int TEK40linetype(int linetype)
 {
   return 0;
 }
 
 
-int TEK40vector(x,y)
-     unsigned int x,y;
+int TEK40vector(unsigned int x, unsigned int y)
 {
   xlputc(get_plot_stream(), (HY | (y & UPPER5)>>5));
   xlputc(get_plot_stream(), (LY | (y & LOWER5)));
@@ -191,8 +186,7 @@ int TEK40vector(x,y)
 }
 
 
-int TEK40move(x,y)
-     unsigned int x,y;
+int TEK40move(unsigned int x, unsigned int y)
 {
   xlputc(get_plot_stream(), '\035');	/* into graphics */
   TEK40vector(x,y);
@@ -211,9 +205,7 @@ int TEK40text()
 }
 
 
-int TEK40lrput_text(row,str)
-     unsigned int row;
-     char str[];
+int TEK40lrput_text(unsigned int row, char str[])
 {
   TEK40move(TEK40XMAX - TEK40HTIC - TEK40HCHAR*(strlen(str)+1),
 	    TEK40VTIC + TEK40VCHAR*(row+1));
@@ -224,9 +216,7 @@ int TEK40lrput_text(row,str)
 }
 
 
-int TEK40ulput_text(row,str)
-     unsigned int row;
-     char str[];
+int TEK40ulput_text(unsigned int row, char str[])
 {
   TEK40move(TEK40HTIC, TEK40YMAX - TEK40VTIC - TEK40VCHAR*(row+1));
   xlputc(get_plot_stream(), '\037');
@@ -355,22 +345,19 @@ PC_text()
 
 
 
-PC_linetype(linetype)
-long linetype;
+void PC_linetype(long linetype)
 {
 }
 
 
-PC_move(x,y)
-long x,y;
+void PC_move(long x, long y)
 {
 	PCx = x;
 	PCy = y;
 }
 
 
-PC_vector(x,y)
-long x,y;
+void PC_vector(long x, long y)
 {
 	int total,i,imax,jmax,ix,iy;
 	float xrat,yrat;
@@ -390,8 +377,7 @@ long x,y;
 }
 
 
-PC_str_text(str) /* write string to screen while still in graphics mode */
-char str[];
+void PC_str_text(char str[]) /* write string to screen while still in graphics mode */
 {
 	int i = 0;
 
@@ -404,8 +390,7 @@ char str[];
 
 
 
-PC_chr_text(chr) /* write character to screen while still in graphics mode */
-char chr;
+void PC_chr_text(char chr) /* write character to screen while still in graphics mode */
 {
 #ifdef DODO
 	char far *PCletters = (char far *) 0xF000FA6E;  /* rom character set */
@@ -425,7 +410,7 @@ char chr;
 }
 
 
-PC_reset()
+void PC_reset()
 {
 }
 #else
@@ -441,7 +426,7 @@ PC_reset()
 int PCgdrv = VGA, PCmode = 2, PCx, PCy, PCymax;
 
 
-PC_init()
+void PC_init()
 {
   int errcode;
   struct termentry *t = &term_tbl[term];
@@ -455,14 +440,14 @@ PC_init()
   t->ymax = PCymax = getmaxy();
 }
 
-PC_graphics()
+void PC_graphics()
 {
   setgraphmode(PCmode);
   return(0);
 }
 
 
-PC_text()
+void PC_text()
 {
   getch();
   restorecrtmode();
@@ -470,13 +455,13 @@ PC_text()
 
 
 
-PC_linetype(linetype)
+void PC_linetype(linetype)
 long linetype;
 {
 }
 
 
-PC_move(x,y)
+void PC_move(x,y)
 long x,y;
 {
 	PCx = x;
@@ -484,7 +469,7 @@ long x,y;
 }
 
 
-PC_vector(x,y)
+void PC_vector(x,y)
 long x,y;
 {
   line(PCx, PCymax - PCy, x, PCymax - y);
@@ -493,14 +478,14 @@ long x,y;
 }
 
 
-PC_str_text(str) /* write string to screen while still in graphics mode */
+void PC_str_text(str) /* write string to screen while still in graphics mode */
 char *str;
 {
 }
 
 
 
-PC_chr_text(chr) /* write character to screen while still in graphics mode */
+void PC_chr_text(chr) /* write character to screen while still in graphics mode */
 char chr;
 {
 }
