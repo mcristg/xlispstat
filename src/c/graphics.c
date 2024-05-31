@@ -111,6 +111,7 @@ char *a,*b;
 		(void) strcpy(str,temp);	
 }
 
+typedef int (*fun)(int,int);
 
 int do_plot(struct curve_points *plots,
 	    int pcount,       /* count of plots in linked list */
@@ -156,23 +157,23 @@ static char label[80];
 	yscale = (t->ymax - 2)/(ymax - ymin);
 	xscale = (t->xmax - 2)/(xmax - xmin);
 	
-	(*t->linetype)(-2); /* border linetype */
+	((int (*)(int))(*t->linetype))(-2); /* border linetype */
 
 	/* draw plot border */
-	(*t->move)(0,0);	
-	(*t->vector)(t->xmax-1,0);	
-	(*t->vector)(t->xmax-1,t->ymax-1);	
-	(*t->vector)(0,t->ymax-1);	
-	(*t->vector)(0,0);
+	((fun)(*t->move))(0,0);	
+	((fun)(*t->vector))(t->xmax-1,0);	
+	((fun)(*t->vector))(t->xmax-1,t->ymax-1);	
+	((fun)(*t->vector))(0,t->ymax-1);	
+	((fun)(*t->vector))(0,0);
 
 	least = (ymin < ymax) ? ymin : ymax;
 	most = (ymin < ymax) ? ymax : ymin;
 
 	for (ticplace = ytic + least; ticplace < most ; ticplace += ytic) { 
-		(*t->move)(0,map_y(ticplace));
-		(*t->vector)(t->h_tic,map_y(ticplace));
-		(*t->move)(t->xmax-1,map_y(ticplace));
-       	        (*t->vector)(t->xmax-1-t->h_tic,map_y(ticplace));
+		((fun)(*t->move))(0,map_y(ticplace));
+		((fun)(*t->vector))(t->h_tic,map_y(ticplace));
+		((fun)(*t->move))(t->xmax-1,map_y(ticplace));
+       	((fun)(*t->vector))(t->xmax-1-t->h_tic,map_y(ticplace));
 	}
 
 	if (xmin < xmax ) {
@@ -185,10 +186,10 @@ static char label[80];
 	}
 
 	for (ticplace = xtic + least; ticplace < most ; ticplace += xtic) { 
-		(*t->move)(map_x(ticplace),0);
-		(*t->vector)(map_x(ticplace),t->v_tic);
-		(*t->move)(map_x(ticplace),t->ymax-1);
-       	        (*t->vector)(map_x(ticplace),t->ymax-1-t->v_tic);
+		((fun)(*t->move))(map_x(ticplace),0);
+		((fun)(*t->vector))(map_x(ticplace),t->v_tic);
+		((fun)(*t->move))(map_x(ticplace),t->ymax-1);
+       	((fun)(*t->vector))(map_x(ticplace),t->ymax-1-t->v_tic);
 	}
 
 	if (log_x) {
@@ -214,13 +215,13 @@ static char label[80];
 	mts = max(strlen(xts),strlen(yts));
 
 	(void) sprintf(label,"%s < y < %-*s  inc = %-*s",yns,mms,yms,mts,yts);
-	(*t->lrput_text)(0, label);
+	((int (*)(int,char*))(*t->lrput_text))(0, label);
 	(void) sprintf(label,"%s < x < %-*s  inc = %-*s",xns,mms,xms,mts,xts);
-	(*t->lrput_text)(1, label);
+	((int (*)(int,char*))(*t->lrput_text))(1, label);
 
 
 /* DRAW AXES */
-	(*t->linetype)(-1);	/* axis line type */
+	((int (*)(int))(*t->linetype))(-1);	/* axis line type */
 	xaxis_y = map_y(0.0);
 	yaxis_x = map_x(0.0); 
 
@@ -229,21 +230,21 @@ static char label[80];
 	else if (xaxis_y >= t->ymax)
 		xaxis_y = t->ymax - 1;
 	else if (!log_y) {
-		(*t->move)(0,xaxis_y);
-		(*t->vector)((t->xmax-1),xaxis_y);
+		((fun)(*t->move))(0,xaxis_y);
+		((fun)(*t->vector))((t->xmax-1),xaxis_y);
 	}
 
 	if (!log_x && yaxis_x >= 0 && yaxis_x < t->xmax) {
-		(*t->move)(yaxis_x,0);
-		(*t->vector)(yaxis_x,(t->ymax-1));
+		((fun)(*t->move))(yaxis_x,0);
+		((fun)(*t->vector))(yaxis_x,(t->ymax-1));
 	}
 
 /* DRAW CURVES */
 	this_plot = plots;
 	for (curve = 0; curve < pcount; this_plot = this_plot->next_cp, curve++) {
-		(*t->linetype)(curve);
-		(*t->ulput_text)(curve, this_plot->title);
-		(*t->linetype)(curve);
+		((int (*)(int))(*t->linetype))(curve);
+		((int (*)(int,char*))(*t->ulput_text))(curve, this_plot->title);
+		((int (*)(int))(*t->linetype))(curve);
 
 		p_type = this_plot->plot_type;
 		switch(this_plot->plot_style) {
@@ -251,8 +252,8 @@ static char label[80];
 				for (i = 0; i < this_plot->p_count; i++) {
 					if (!this_plot->points[i].undefined) {
 							x = map_x(this_plot->points[i].x);
-						(*t->move)(x,xaxis_y);
-						(*t->vector)(x,map_y(this_plot->points[i].y));
+						((fun)(*t->move))(x,xaxis_y);
+						((fun)(*t->vector))(x,map_y(this_plot->points[i].y));
 					}
 				}
 				break;
@@ -262,9 +263,9 @@ static char label[80];
 					if (!this_plot->points[i].undefined) {
 							x = map_x(this_plot->points[i].x);
 						if (prev_undef)
-							(*t->move)(x,
+							((fun)(*t->move))(x,
 							map_y(this_plot->points[i].y));
-						(*t->vector)(x,
+						((fun)(*t->vector))(x,
 							map_y(this_plot->points[i].y));
 					}
 					prev_undef = this_plot->points[i].undefined;
@@ -273,8 +274,8 @@ static char label[80];
 			case POINTS:
 				for (i = 0; i < this_plot->p_count; i++) {
 					if (!this_plot->points[i].undefined) {
-							x = map_x(this_plot->points[i].x);
-						(*t->point)(x,map_y(this_plot->points[i].y),dpcount);
+						x = map_x(this_plot->points[i].x);
+						((int (*)(int,int,int))(*t->point))(x,map_y(this_plot->points[i].y),dpcount);
 					}
 				}
 				dpcount++;

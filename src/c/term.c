@@ -48,6 +48,8 @@ int term = 1;  /* gives tek */
 #define NICE_LINE		0
 #define POINT_TYPES		6
 
+typedef int (*fun)(int,int);
+
 void do_point(int x, int y, int number)
 {
   register int htic,vtic;
@@ -64,60 +66,60 @@ void do_point(int x, int y, int number)
 
   switch(number) {
   case 0: /* do diamond */ 
-    (*t->move)(x-htic,y);
-    (*t->vector)(x,y-vtic);
-    (*t->vector)(x+htic,y);
-    (*t->vector)(x,y+vtic);
-    (*t->vector)(x-htic,y);
-    (*t->move)(x,y);
-    (*t->vector)(x,y);
+    ((fun)(*t->move))(x-htic,y);
+    ((fun)(*t->vector))(x,y-vtic);
+    ((fun)(*t->vector))(x+htic,y);
+    ((fun)(*t->vector))(x,y+vtic);
+    ((fun)(*t->vector))(x-htic,y);
+    ((fun)(*t->move))(x,y);
+    ((fun)(*t->vector))(x,y);
     break;
   case 1: /* do plus */ 
-    (*t->move)(x-htic,y);
-    (*t->vector)(x-htic,y);
-    (*t->vector)(x+htic,y);
-    (*t->move)(x,y-vtic);
-    (*t->vector)(x,y-vtic);
-    (*t->vector)(x,y+vtic);
+    ((fun)(*t->move))(x-htic,y);
+    ((fun)(*t->vector))(x-htic,y);
+    ((fun)(*t->vector))(x+htic,y);
+    ((fun)(*t->move))(x,y-vtic);
+    ((fun)(*t->vector))(x,y-vtic);
+    ((fun)(*t->vector))(x,y+vtic);
     break;
   case 2: /* do box */ 
-    (*t->move)(x-htic,y-vtic);
-    (*t->vector)(x+htic,y-vtic);
-    (*t->vector)(x+htic,y+vtic);
-    (*t->vector)(x-htic,y+vtic);
-    (*t->vector)(x-htic,y-vtic);
-    (*t->move)(x,y);
-    (*t->vector)(x,y);
+    ((fun)(*t->move))(x-htic,y-vtic);
+    ((fun)(*t->vector))(x+htic,y-vtic);
+    ((fun)(*t->vector))(x+htic,y+vtic);
+    ((fun)(*t->vector))(x-htic,y+vtic);
+    ((fun)(*t->vector))(x-htic,y-vtic);
+    ((fun)(*t->move))(x,y);
+    ((fun)(*t->vector))(x,y);
     break;
   case 3: /* do X */ 
-    (*t->move)(x-htic,y-vtic);
-    (*t->vector)(x-htic,y-vtic);
-    (*t->vector)(x+htic,y+vtic);
-    (*t->move)(x-htic,y+vtic);
-    (*t->vector)(x-htic,y+vtic);
-    (*t->vector)(x+htic,y-vtic);
+    ((fun)(*t->move))(x-htic,y-vtic);
+    ((fun)(*t->vector))(x-htic,y-vtic);
+    ((fun)(*t->vector))(x+htic,y+vtic);
+    ((fun)(*t->move))(x-htic,y+vtic);
+    ((fun)(*t->vector))(x-htic,y+vtic);
+    ((fun)(*t->vector))(x+htic,y-vtic);
     break;
   case 4: /* do triangle */ 
-    (*t->move)(x,y+(4*vtic/3));
-    (*t->vector)(x-(4*htic/3),y-(2*vtic/3));
-    (*t->vector)(x+(4*htic/3),y-(2*vtic/3));
-    (*t->vector)(x,y+(4*vtic/3));
-    (*t->move)(x,y);
-    (*t->vector)(x,y);
+    ((fun)(*t->move))(x,y+(4*vtic/3));
+    ((fun)(*t->vector))(x-(4*htic/3),y-(2*vtic/3));
+    ((fun)(*t->vector))(x+(4*htic/3),y-(2*vtic/3));
+    ((fun)(*t->vector))(x,y+(4*vtic/3));
+    ((fun)(*t->move))(x,y);
+    ((fun)(*t->vector))(x,y);
     break;
   case 5: /* do star */ 
-    (*t->move)(x-htic,y);
-    (*t->vector)(x-htic,y);
-    (*t->vector)(x+htic,y);
-    (*t->move)(x,y-vtic);
-    (*t->vector)(x,y-vtic);
-    (*t->vector)(x,y+vtic);
-    (*t->move)(x-htic,y-vtic);
-    (*t->vector)(x-htic,y-vtic);
-    (*t->vector)(x+htic,y+vtic);
-    (*t->move)(x-htic,y+vtic);
-    (*t->vector)(x-htic,y+vtic);
-    (*t->vector)(x+htic,y-vtic);
+    ((fun)(*t->move))(x-htic,y);
+    ((fun)(*t->vector))(x-htic,y);
+    ((fun)(*t->vector))(x+htic,y);
+    ((fun)(*t->move))(x,y-vtic);
+    ((fun)(*t->vector))(x,y-vtic);
+    ((fun)(*t->vector))(x,y+vtic);
+    ((fun)(*t->move))(x-htic,y-vtic);
+    ((fun)(*t->vector))(x-htic,y-vtic);
+    ((fun)(*t->vector))(x+htic,y+vtic);
+    ((fun)(*t->move))(x-htic,y+vtic);
+    ((fun)(*t->vector))(x-htic,y+vtic);
+    ((fun)(*t->vector))(x+htic,y-vtic);
     break;
   }
 }
@@ -130,7 +132,7 @@ int line_and_point(int x, int y, int number)
   /* temporary(?) kludge to allow terminals with bad linetypes 
      to make nice marks */
   
-  (*term_tbl[term].linetype)(NICE_LINE);
+  ((int (*)(int))(*term_tbl[term].linetype))(NICE_LINE);
   do_point(x,y,number);
   return 0;
 }
