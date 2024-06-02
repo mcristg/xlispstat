@@ -122,7 +122,6 @@ struct termentry *t = &term_tbl[term];
 BOOLEAN prev_undef;
 int curve, xaxis_y, yaxis_x, dpcount;
 struct curve_points *this_plot;
-enum PLOT_TYPE p_type;
 double xscale, yscale;
 double ytic, xtic, least, most, ticplace;
 int mms,mts;
@@ -246,7 +245,6 @@ static char label[80];
 		((int (*)(int,char*))(*t->ulput_text))(curve, this_plot->title);
 		((int (*)(int))(*t->linetype))(curve);
 
-		p_type = this_plot->plot_type;
 		switch(this_plot->plot_style) {
 			case IMPULSES:
 				for (i = 0; i < this_plot->p_count; i++) {

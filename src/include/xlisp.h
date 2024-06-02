@@ -2,6 +2,10 @@
 #ifndef XLISP_H
 #define XLISP_H
 
+#ifdef _MSC_VER
+#define _CRT_SECURE_NO_WARNINGS
+#endif
+
 /* XLISP-PLUS is based on:
 */
 
@@ -30,6 +34,8 @@
 #include <math.h>
 #include <time.h>
 #include <stdint.h>
+
+#include <inttypes.h>
 
 #ifndef HUGE
 #define HUGE 1e38
@@ -353,259 +359,10 @@
 /* C_END	End of line (end) */
 
 
-/* for Zortech C  -- Versions 2.0 and above, please */
-/* Works for Large Model, 268PM model (Z), and 386PM model (X) */
-/* GRAPHICS ok */
-/* EDEPTH should be stacksize/25 */
-#ifdef __ZTC__
-#ifdef DOS386   /* 80386 compiler */
-#define EDEPTH 4000 
-#define ADEPTH 8000
-#define VSSIZE 20000
-#define ALIGN32
-#define ANSI
-#if __ZTC__ < 0x300
-#define IEEEFP      /* they fixed this */
-#endif
-#define CDECL   _cdecl
-#define DOSINPUT
-#ifndef FILETABLE
-#define OSBOPEN osbopen /* special mode for binary files */
-extern FILE * _cdecl osbopen(const char *name, const char *mode);   /* open binary file */
-#endif
-#else           /* 80286PM or Real mode */
-#ifdef DOS16RM
-#define EDEPTH          2000
-#define ADEPTH          3000
-#endif
-#define MAXSLEN         (65519U)
-#define MAXVECLEN       (16379U)
-#define MAXPLEN         (32767)
-#define MAXPLEV         (32767)
-#define ANSI
-#define AFMT            "%lx"
-#define OFFTYPE         unsigned long
-#if __ZTC__ < 0x300
-#define IEEEFP      /* they fixed this */
-#endif
-#define CDECL   _cdecl
-#define DOSINPUT
-#undef JMAC	    /* not worth effort if cramped for space */
-#ifndef FILETABLE
-#define OSBOPEN osbopen /* special mode for binary files */
-extern FILE * _cdecl osbopen(const char *name, const char *mode);   /* open binary file */
-#endif
-#endif
-#endif
-
-/* MS Windows */
-#ifdef _Windows
-#ifdef BIGNUMS
-#if defined(__TURBOC__) && defined(BIGNUMS)
-#  define LDEXP myldexp
-   double myldexp(double, int);
-#endif
-#endif
-#ifdef STSZ
-extern char *stackbase;
-#define STACKREPORT(x) (STSZ-(stackbase-(char *)&x))
-#ifndef EDEPTH
-#define EDEPTH ((STSZ-MARGLO)/22)
-#endif
-#ifndef ADEPTH
-#define ADEPTH ((STSZ-MARGLO)/16)
-#endif
-#endif
-#define ANSI
-#define AFMT            "%lx"
-#define OFFTYPE         unsigned long
-/*#define CVPTR(x)      ((((unsigned long)(x) >> 16) << 4) + ((unsigned) x))*/
-#ifndef MSDOS
-#define MSDOS
-#endif
-#include <windows.h>
-#include <windowsx.h>
-#ifdef WIN32
-extern long win32stsz;
-#ifndef WIN32S_STSZ
-#define WIN32S_STSZ 20000
-#endif
-#ifndef WIN32NT_STSZ
-#define WIN32NT_STSZ 250000
-#endif
-#ifdef IN
-#undef IN
-#endif
-#define CONTEXT xlsCONTEXT
-#else
-#define longjmp(x,y) Throw((LPCATCHBUF) &(x),y)
-#define setjmp(x) Catch((LPCATCHBUF) &(x))
-#define jmp_buf CATCHBUF
-#endif /* WIN32 */
-#define main xlsmain
-#define FILETABLE  /* force the file table */
-#define NNODES 2000	/* These need to be set big for best results */
-#define VSSIZE 16000
-#define GCSTMARGIN (4000)
-#define MARGLO (3000)	/* Windows seems to have serious problems if stack
-			   falls below this */
-#define FNAMEMAX 127
-#ifndef WIN32
-#define MAXSLEN         (65519U)
-#define MAXVECLEN       (16383U)
-#define MAXPLEN         (32767)
-#define MAXPLEV         (32767)
-#endif /* WIN32 */
-#ifndef CDECL
-#define CDECL _Cdecl
-#endif
-#define DOSINPUT
-#undef JMAC	    /* not worth effort if cramped for space */
-#ifndef FILETABLE
-#define OSBOPEN osbopen /* special mode for binary files */
-extern FILE * _Cdecl osbopen(const char *name, const char *mode);   /* open binary file */
-#endif
-#endif /* _Windows */
-
-/* for the JPI TopSpeed C Compiler, Medium or Large memory model */
-/* GRAPHICS ok */
-/* EDEPTH should be stacksize/34 */
-#ifdef __TSC__
-#pragma data(heap_size=>4096,stack_size=>STSZ)
-#ifdef STSZ  /* value of STSZ should be the same as stack_size, above */
-extern char *stackbase; /* in theory-- we should use TSC's function */
-#define STACKREPORT(x) (STSZ-(stackbase-(char *)&x))
-#define EDEPTH (STSZ/34)
-#define ADEPTH (STSZ/24)
-#endif
-#define IEEEFP
-#define MAXSLEN         (65519U)
-#define MAXVECLEN       (16379U)
-#define MAXPLEN         (32767)
-#define MAXPLEV         (32767)
-#define ANSI
-#define AFMT            "%lx"
-#define OFFTYPE         unsigned long
-#define CVPTR(x)        ((((unsigned long)(x) >> 16) << 4) + ((unsigned) x))
-#define CDECL           /* don't use CDECL with this compiler */
-#define DOSINPUT
-#undef JMAC	    /* not worth effort if cramped for space */
-#ifndef FILETABLE
-#define OSBOPEN osbopen /* special mode for binary files */
-extern FILE *osbopen(const char *name, const char *mode);   /* open binary file */
-#endif
-#endif
-
-/* for the Microsoft C compiler - MS-DOS, large model */
-/* Version 5.0.  Avoid optimizations. Should work with earlier as well. */
-/* Version 6.0A. Most opts ok. Avoid those that conflict with longjump */
-/* GRAPHICS ok */
-/* EDEPTH should be stacksize/30 */
-#ifdef MSC
-#ifdef STSZ
-/* MSC seems to suck up alot of stack for system use -- set the
-   stack size 1k larger than STSZ */
-extern char *stackbase;
-#define STACKREPORT(x) (STSZ-(stackbase-(char *)&x))
-#define EDEPTH (STSZ/30)
-#define ADEPTH (STSZ/20)
-#endif
-#define MAXSLEN         (65519U)
-#define MAXVECLEN       (16379U)
-#define MAXPLEN         (32767)
-#define MAXPLEV         (32767)
-#define ANSI
-#define AFMT            "%lx"
-#define OFFTYPE         unsigned long
-#define CVPTR(x)        ((((unsigned long)(x) >> 16) << 4) + ((unsigned) x))
-#define CDECL _cdecl
-#define DOSINPUT
-#undef JMAC	    /* not worth effort if cramped for space */
-#ifndef FILETABLE
-#define OSBOPEN osbopen /* special mode for binary files */
-extern FILE * _cdecl osbopen(const char *name, const char *mode);   /* open binary file */
-#endif
-#endif
-
-/* EMX GCC and OS/2 */
-#ifdef EMX
-#ifdef STSZ /* Stacks can be made very large, but we will keep it in reason.
-			   The makefile shows how to change the size */
-extern char *stackbase;
-#define STACKREPORT(x) (STSZ-(stackbase-(char *)&x))
-#define EDEPTH (STSZ/32)
-#define ADEPTH (STSZ/24)
-#define GCSTMARGIN (0)	/* don't GC checking -- allow it to run always! */
-#else
-#define EDEPTH 4000
-#define ADEPTH 8000
-#endif
-#define VSSIZE 20000
-#define ALIGN32
-#define ANSI
-#define  SEEK_CUR 1
-#define  SEEK_END 2
-#define  SEEK_SET 0
-/* library improperly handles ASCII files re lseek() */
-#define OSBOPEN osopen
-#define OSAOPEN osopen
-#define OSAGETC osagetc
-#define OSAPUTC osaputc
-#ifdef FILETABLE
-extern int osagetc(int), osaputc(int,int);
-extern int osopen(const char *name, const char *mode);
-#else /* No FILETABLE */
-extern int osagetc(FILE*), osaputc(int,FILE*);
-extern FILE *osopen(const char *name, const char *mode);
-#endif
-#undef MEDMEM
-#undef GRAPHICS
-#include <sys\param.h>
-#define FNAMEMAX MAXPATHLEN
-#define STRMAX MAXPATHLEN   /* TAA Mod so buffer will be big enough */
-#endif
-
-/* For GCC on MSDOS (see DOSSTUFF.C) */
-#ifdef GCC
-#ifdef STSZ /* stack can't really overflow here, except with really large
-	       stacks which run out of disk swap space -- so we will
-	       just use the checking to catch runaway recursions */
-extern char *stackbase;
-#define STACKREPORT(x) (STSZ-(stackbase-(char *)&x))
-#define EDEPTH (STSZ/32)
-#define ADEPTH (STSZ/24)
-#define GCSTMARGIN (0)	/* don't GC checking -- allow it to run always! */
-#else
-#define EDEPTH 4000
-#define ADEPTH 8000
-#endif
-#define VSSIZE 20000
-#define ALIGN32
-#define ANSI
-#define  SEEK_CUR 1
-#define  SEEK_END 2
-#define  SEEK_SET 0
-/* #define IEEEFP   Fixed at release 1.09 */
-/* library improperly handles ASCII files re lseek() */
-#define OSBOPEN osopen
-#define OSAOPEN osopen
-#define OSAGETC osagetc
-#define OSAPUTC osaputc
-/* Turns out fseek SEEK_CUR is buggy as well :-( */
-#define OSSEEKCUR(f,pos) OSSEEK(f, OSTELL(f) + (pos))
-#ifdef FILETABLE
-extern int osagetc(int), osaputc(int,int);
-extern int osopen(const char *name, const char *mode);
-#else /* No FILETABLE */
-extern int osagetc(FILE*), osaputc(int,FILE*);
-extern FILE *osopen(const char *name, const char *mode);
-#endif
-#define DOSINPUT
-#undef MEDMEM
-#endif
 
 /* for the UNIX C compiler */
-#ifdef UNIX
+//#ifdef UNIX
+#if defined(UNIX) || defined(WIN32)
 #ifdef SUNVIEW
 #include <suntool/sunview.h>
 #include <suntool/canvas.h>
@@ -630,8 +387,8 @@ extern FILE *osopen(const char *name, const char *mode);
 #ifndef ADEPTH
 #define ADEPTH 8000
 #endif
-#define AFMT                    "%lx"
-#define OFFTYPE                 unsigned long    /* TAA Added 2/94 */
+#define AFMT                    "%" SCNxPTR
+#define OFFTYPE                 uintptr_t
 #ifndef SEEK_SET
 #define SEEK_SET                0
 #endif
@@ -669,62 +426,11 @@ extern int osopen();
 #define STRMAX MAXPATHLEN   /* TAA Mod so buffer will be big enough */
 #endif
 
-/* IBM/370 implementations using the SAS/C compiler */
-#ifdef __SASC__
-#define VOID void
-#define EDEPTH 4000
-#define ADEPTH 8000
-#define ALIGN32
-#define AFMT			"%lx"
-#ifndef SEEK_SET
-#define SEEK_SET		0
-#endif
-#ifndef SEEK_CUR
-#define SEEK_CUR		1
-#endif
-#ifndef SEEK_END
-#define SEEK_END		2
-#endif
-#undef GRAPHICS
-#undef MEDMEM
-#undef ASCII8
-#ifdef FILETABLE
-extern int osopen();
-#define OSAOPEN osopen
-#define OSBOPEN osopen
-/* use default FILETABLE declaration for OSCLOSE */
-#endif
-/* MVS/CMS filenames can be long! */
-#ifndef WIN32
-#include <sys/param.h>
-#endif //WIN32
-#ifndef MAXPATHLEN
-  /* Some versions of SAS/C define this, others don't... */
-#define MAXPATHLEN  1024
-#endif
-#define FNAMEMAX MAXPATHLEN
-#define STRMAX MAXPATHLEN
-#endif
-
-/* Amiga Lattice 5.04 (From Hume Smith) */
-#ifdef AMIGA
-#define EDEPTH 4000
-#define ADEPTH 6000
-#define ALIGN32
-#define AFMT            "%lx"
-#define SEEK_SET      0
-#define SEEK_CUR      1
-#define SEEK_END      2
-#undef GRAPHICS
-#undef FILETABLE    /* not ported */
-#undef ASCII8
-#endif
-
 /* for the Macintosh */
 #ifdef MACINTOSH
 #define NNODES         2000
 #define AFMT           "%lx"
-#define OFFTYPE        unsigned long
+#define OFFTYPE        uintptr_t
 #ifdef STSZ
 extern char *stackbase;
 #define STACKREPORT(x) (STSZ-(stackbase-(char *)&x))
@@ -943,9 +649,9 @@ extern VOID osclose();
 #define AFMT            "%lx"
 #endif
 #ifndef FIXTYPE
-#define FIXTYPE         intptr_t
+#define FIXTYPE         int64_t
 #endif
-#ifdef ANSI /* ANSI C Compilers already define this! */
+#if defined(ANSI) || defined(WIN32) /* ANSI C Compilers already define this! */
 #include <limits.h>
 #include <float.h>
 #define MAXFIX  LONG_MAX
@@ -980,7 +686,7 @@ extern VOID osclose();
 #define ICNV(n)         atol(n)
 #endif
 #ifndef INTFMT
-#define INTFMT          "%ld"
+#define INTFMT          "%" PRId64
 #endif
 #ifndef FLOTYPE
 #define FLOTYPE         double
@@ -1851,24 +1557,6 @@ extern int checkfeatures _((LVAL arg, int which));  /* features featuure */
 #else
 /* work around bug in optimized code -- from Bernhard Walter */
 #define is_finite(x) (isnan(x) ? 0 : finite(x))
-#endif
-#endif
-
-#ifdef MSDOS
-#ifndef UINT32
-#define UINT32 unsigned long            /* unsigned 32-bit integer type */
-#endif
-#ifndef IEEELO                          /* assumes little endian; */
-#define IEEELO 0                        /* switch these for big endian */
-#define IEEEHI 1
-#endif 
-
-#define ieeehi(x) ((UINT32 *)(&(x)))[IEEEHI]
-#define ieeelo(x) ((UINT32 *)(&(x)))[IEEELO]
-
-#define is_finite(x) ((ieeehi(x) & 0x7FF00000L) != 0x7FF00000L)
-#define is_nan(x) (((ieeehi(x) & 0x7FF00000L) == 0x7FF00000L) \
-                   && ((ieeehi(x) & 0xFFFFFL) != 0 || ieeelo(x) != 0))
 #endif
 #endif
 

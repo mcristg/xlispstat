@@ -4,6 +4,7 @@
 /* COPYING included with this distribution.                              */
 
 #include "xlisp.h"
+#include <inttypes.h>
 
 #ifdef FILETABLE
 #include <errno.h>
@@ -1279,15 +1280,15 @@ LOCAL VOID integer_print P5C(LVAL,      stream,
 				   and negative values with X and O */
     switch (pflag) {
     case 'D':
-      sprintf(buf, (atsign?"%+ld":"%ld"), v);
+      sprintf(buf, (atsign ? ("%+" PRId64) : ("%" PRId64)), v);
       break;
     case 'O':
-      if (v < 0) sprintf(buf, "-%lo", -v);
-      else sprintf(buf, (atsign ? "+%lo" : "%lo"), v);
+      if (v < 0) sprintf(buf, "-%" PRIo64, -v);
+      else sprintf(buf, (atsign ? ("+%" PRIo64) : ("%" PRIo64)), v);
       break;
     case 'X':
-      if (v < 0) sprintf(buf, "-%lx", -v);
-      else sprintf(buf, (atsign ? "+%lx" : "%lx"), v);
+      if (v < 0) sprintf(buf, "-%" PRIx64, -v);
+      else sprintf(buf, (atsign ? ("+%" PRIx64) : ("%" PRIx64)), v);
       break;
     }
     if (mincol > 0) {   /* need to fill */

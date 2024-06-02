@@ -26,7 +26,6 @@
 #endif
 #endif /* DODO */
 extern LVAL s_stdout, s_unbound, s_plot_output;
-static LVAL s_plotout = NIL;
 
 #ifdef MSDOS
 #define long int  /* a quick hack that seems to fix things */

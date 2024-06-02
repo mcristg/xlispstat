@@ -29,7 +29,7 @@ typedef struct window_data {
 #else
  #include <stdlib.h>
 #endif /* WIN32 */
-
+/*
 #ifdef MSDOS
 #ifdef _Windows
 #define CPTR HANDLE
@@ -38,7 +38,9 @@ typedef long CPTR;
 #endif
 #else
 typedef char *CPTR;
-#endif /* MSDOS */
+#endif */ /* MSDOS */
+
+typedef char *CPTR;
 
 /* ...stuff.c */
 extern int min _((int x, int y));
@@ -754,7 +756,7 @@ extern VOID StGWFreeCursor _((unsigned int index));
 extern VOID StGWSetCursor _((StGWWinInfo *gwinfo, int cursor));
 extern int StGWCursor _((StGWWinInfo *gwinfo));
 extern VOID StGWSetRefCon _((StGWWinInfo *gwinfo, long x));
-extern long StGWGetRefCon _((StGWWinInfo *gwinfo));
+extern int64_t StGWGetRefCon _((StGWWinInfo *gwinfo));
 extern int StGWMakeColor _((double red, double green, double blue, long refcon));
 extern VOID StGWFreeColor _((unsigned int index));
 extern VOID StGWDrawBitmap _((StGWWinInfo *gwinfo,

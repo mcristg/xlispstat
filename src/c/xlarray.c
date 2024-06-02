@@ -260,7 +260,7 @@ LVAL copylist P1C(LVAL, list)
 
 LVAL copyvector P1C(LVAL, v)
 {
-  LVAL result;
+  LVAL result = NULL;
   int n;
   
   switch (ntype(v)) {

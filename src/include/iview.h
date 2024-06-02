@@ -119,11 +119,11 @@ extern Rect scroll_bar_bounds();
 #define IVIEW_MENU Menu
 #endif /* UNIX */
 
-#if defined(WIN32) && ! defined(__MINGW64__)
+#ifdef WIN32 
 #undef IVIEW_WINDOW
 #undef IVIEW_MENU
-#define IVIEW_WINDOW long
-#define IVIEW_MENU long
+#define IVIEW_WINDOW int64_t
+#define IVIEW_MENU int64_t
 #define StGWWinInfo VOID
 #define StGWWinInfo VOID
 #endif
@@ -230,10 +230,10 @@ typedef struct {
 #endif /* _Windows */
 
 extern StGWWinInfo *StGWObWinInfo _((LVAL object));
-extern long StGWGetRefCon _((StGWWinInfo *));
-extern long StGWGetColRefCon _((unsigned int index));
-extern long StGWGetCursRefCon _((unsigned int index));
-extern long StGWGetSymRefCon _((unsigned int index));
+extern int64_t StGWGetRefCon _((StGWWinInfo *));
+extern int64_t StGWGetColRefCon _((unsigned int index));
+extern int64_t StGWGetCursRefCon _((unsigned int index));
+extern int64_t StGWGetSymRefCon _((unsigned int index));
 
 extern IVIEW_WINDOW IViewWindowNew _((LVAL object, int is_GW));
 extern ColorCode StGWDrawColor _((StGWWinInfo *));
@@ -264,7 +264,7 @@ typedef char *IViewReallocData;
 #define FixRound FixRound_
 #endif /* MACINTOSH */
 
-typedef long Fixed;
+typedef int64_t Fixed;
 
 typedef struct basic_points {
   int num_points, num_variables;
