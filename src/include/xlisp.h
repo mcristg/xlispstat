@@ -1564,7 +1564,8 @@ extern int checkfeatures _((LVAL arg, int which));  /* features featuure */
 #define is_nan(x) isnan(x)
 #undef is_finite
 #define is_finite(x) isfinite(x)
-#endif 
+#endif
+#endif
 
 #include "xlftab.h"
 #include "xlglob.h"
