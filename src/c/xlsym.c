@@ -513,7 +513,7 @@ LVAL xdefvar(V)
     return(sym);
 }
 
-LVAL xlclpack;
+LVAL xlclpack=NULL, xlcluserpack=NULL;
 /* xlsinit - symbol initialization routine */
 VOID xlsinit(V)
 {
@@ -537,8 +537,14 @@ VOID xlsinit(V)
     obarray = cons(xlkeypack, obarray);
     xluserpack = makepackage("USER");
     obarray = cons(xluserpack, obarray);
-    add_nickname("COMMON-LISP-USER", xluserpack);
-    add_nickname("CL-USER", xluserpack);
+    
+    xlcluserpack = makepackage("COMMON-LISP-USER");
+    obarray = cons(xlcluserpack, obarray);
+    add_nickname("CL-USER", xlcluserpack);
+    use_package(xlclpack, xlcluserpack);
+    
+    //add_nickname("COMMON-LISP-USER", xluserpack);
+    //add_nickname("CL-USER", xluserpack);
     //use_package(xlclpack, xluserpack);
 	use_package(xlisppack, xluserpack);
 

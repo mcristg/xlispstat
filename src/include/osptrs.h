@@ -772,7 +772,7 @@
 {	"PLOT-LINES",			S, gnulineplot			},
 #endif /* NOGRAPHICS */
 #endif /* MSDOS */
-#ifdef BYTECODE
+/*#ifdef BYTECODE
 {	"MAKE-BYTE-CODE",		S, xlmakebcode			},
 {	"BYTE-CODE-CLOSE",		S, xlbcclose			},
 {	"DYNAMIC-VALUE",		S, xldval			},
@@ -807,7 +807,7 @@
 {	"CPS-LAMBDA-NODE-BODY",		S, xlcpslambdanodebody		},
 {	"CPS-CALL-NODE-FUNCTION",	S, xlcpscallnodefunction	},
 {	"CPS-CALL-NODE-ARGS",		S, xlcpscallnodeargs		},
-#endif /* BYTECODE */
+#endif *//* BYTECODE */
 
 {	"BLAS-DASUM",		S,	xblasdasum		},
 {	"BLAS-DAXPY",		S,	xblasdaxpy		},

@@ -789,7 +789,7 @@
 ;;;; DECLARE and PROCLAIM
 ;;;;
 
-(export '(declare proclaim special))
+(export '(declare proclaim declaim special))
 
 (defmacro declare (&rest args)
   (if *displace-macros*
@@ -801,6 +801,15 @@
   (if (eq (first decl) 'special)
       (dolist (s (rest decl))
         (mark-as-special s))))
+
+(let ()
+(defmacro declaim (&rest decl-specs)
+  (if (cdr decl-specs)
+    `(eval-when (:compile-toplevel :load-toplevel :execute)
+       (mapcar #'proclaim ',decl-specs))
+    `(eval-when (:compile-toplevel :load-toplevel :execute)
+       (proclaim ',(car decl-specs)))))
+)
 
 ;;;;
 ;;;; More printing stuff
